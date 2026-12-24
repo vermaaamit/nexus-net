@@ -1,0 +1,76 @@
+openapi: 3.0.3
+info:
+  title: NEXUS-NET Platform API
+  version: 1.0.0
+  description: Vendor-neutral cross-layer autonomous telecom intelligence API.
+paths:
+  /api/v1/health:
+    get:
+      summary: System health and component status
+      responses:
+        '200':
+          description: OK
+  /api/v1/incidents:
+    get:
+      summary: Active cross-layer correlated incidents
+      responses:
+        '200':
+          description: List of incidents
+  /api/v1/protocol/flows:
+    get:
+      summary: Protocol telemetry and packet flow metadata
+      responses:
+        '200':
+          description: List of flows
+  /api/v1/protocol/analyze:
+    post:
+      summary: Deep PCAP and flow retransmission analysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                protocol:
+                  type: string
+                analysisType:
+                  type: string
+      responses:
+        '200':
+          description: Analysis result
+  /api/v1/telecom/topology:
+    get:
+      summary: 5G/4G/Transport cross-layer network topology
+      responses:
+        '200':
+          description: Topology nodes and links
+  /api/v1/telecom/kpis:
+    get:
+      summary: RAN, Core, and Transport time-series KPIs
+      responses:
+        '200':
+          description: Telecom KPIs
+  /api/v1/correlation/causal-tree:
+    get:
+      summary: CCCI Causal root-cause analysis tree
+      responses:
+        '200':
+          description: Causal dependency graph
+  /api/v1/recommendations/actions:
+    get:
+      summary: Governed recovery recommendations
+      responses:
+        '200':
+          description: Action list
+    post:
+      summary: Approve or simulate remediation action
+      responses:
+        '200':
+          description: Action execution receipt
+  /api/v1/audit/logs:
+    get:
+      summary: Immutable audit trails
+      responses:
+        '200':
+          description: Audit entries

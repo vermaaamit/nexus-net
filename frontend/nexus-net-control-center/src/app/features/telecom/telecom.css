@@ -1,0 +1,2 @@
+/* 5G Slicing Feature Styles */
+.telecom-split-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }

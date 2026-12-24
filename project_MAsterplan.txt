@@ -1,0 +1,835 @@
+I recommend treating this as the official NEXUS-NET Product Master Plan v1.0.
+PART 1 — PRODUCT DEFINITION
+1. Product identity
+Attribute	Decision
+Product name	NEXUS-NET
+Product category	Telecom Network Intelligence Platform
+Product vision	Cross-Layer Autonomous Communication Intelligence
+Product model	Enterprise B2B software
+Architecture	Modular, cloud-native, vendor-neutral
+Initial scope	4G, 5G and TCP/IP networks
+Future scope	5G Advanced, 6G, NTN, Wi-Fi and satellite
+Frontend	Angular + TypeScript
+Backend	Golang + Python
+Deployment	On-premises, private cloud and hybrid cloud
+Development strategy	Open-source foundation + proprietary innovation
+Commercial strategy	Enterprise licensing, subscriptions and integration
+
+
+Product mission
+Build a platform that can:
+1. Understand communication behaviour across network layers.
+2. Identify network problems before they affect customers.
+3. Investigate the actual causes of poor voice and data quality.
+4. Correlate telecom protocols and network events.
+5. Predict network degradation.
+6. Simulate network corrections.
+7. Recommend safe corrective actions.
+8. Verify actual improvement after correction.
+Product positioning
+We are not building:
+- Another KPI dashboard.
+- Another network monitoring tool.
+- Another AI chatbot.
+- Another packet analyzer.
+- Another basic Non-RT RIC application.
+We are building a platform that connects these capabilities through cross-layer intelligence.
+
+Proposed positioning: Vendor-Neutral Cross-Layer Autonomous Telecom Intelligence Platform.
+PART 2 — INNOVATION AND DIFFERENTIATION
+2. Proposed core invention concept
+Cross-Layer Causal Communication Intelligence (CCCI)
+This is the proposed central technical innovation to investigate.
+
+The objective is to connect network symptoms with their underlying causes across different protocols and telecom domains.
+
+For example:
+
+A customer reports slow internet even though the 5G signal is strong.
+
+Existing monitoring systems may report:
+- Normal RSRP.
+- High TCP retransmissions.
+- UPF processing delay.
+- Increasing application response time.
+NEXUS-NET should investigate the relationship between these events.
+
+It should identify which event most likely initiated the degradation and which events are secondary effects.
+Five proposed proprietary technology components
+Component	Proposed function
+Cross-Layer Fingerprint Engine	Establish relationships between communication failures
+Causal Dependency Engine	Identify probable failure origins
+Degradation Prediction Engine	Predict the impact of developing network problems
+Risk-Aware Recovery Engine	Evaluate corrective actions before execution
+Quality Verification Engine	Measure whether corrective actions improve communication
+
+
+These are invention hypotheses. We must perform prior-art searches before claiming novelty or patentability.
+3. Differentiation strategy
+Traditional approach	NEXUS-NET vision
+Individual network monitoring	Unified network intelligence
+Independent KPI alerts	Cross-layer event correlation
+Manual troubleshooting	Evidence-based investigation
+Reactive issue detection	Predictive degradation detection
+Static optimization rules	Context-aware recommendations
+Manual post-change checks	Automated quality verification
+Vendor-specific monitoring	Vendor-neutral integration
+
+
+Our differentiation must be demonstrated through measurable technical results, not marketing claims.
+PART 3 — COMPLETE PRODUCT MODULES
+4. Twelve core engines
+ID	Engine	Purpose
+E01	Network Data Gateway	Collect telemetry from multiple sources
+E02	Protocol Intelligence	Analyse communication protocols
+E03	Telecom Network Intelligence	Analyse RAN, Core, IMS and transport
+E04	Cross-Layer Correlation	Correlate network events
+E05	Causal Intelligence	Investigate probable root causes
+E06	Communication Quality	Analyse voice, video and data quality
+E07	Predictive Intelligence	Predict network degradation
+E08	Network Digital Twin	Simulate network conditions
+E09	Autonomous Optimization	Recommend and execute approved corrections
+E10	Security Intelligence	Identify abnormal network behaviour
+E11	SLA Intelligence	Monitor service quality and commitments
+E12	AI Telecom Assistant	Assist engineers with investigation
+
+
+Development priority
+We should not build all 12 engines simultaneously.
+
+Release 1.0: E01, E02, E03, E04, E05 and E06.
+
+Release 1.5: E07, E11 and E12.
+
+Release 2.0: E08, E09 and E10.
+PART 4 — TELECOM AND NETWORK PROTOCOL COVERAGE
+5. Seven OSI layers and TCP/IP
+Our product should understand both traditional networking and cellular communication protocols.
+Layer	Technologies	Planned capabilities
+L1 Physical	RF, OFDM, MIMO	Signal and interference analysis
+L2 Data Link	Ethernet, MAC, RLC, PDCP	Frame and retransmission analysis
+L3 Network	IPv4, IPv6, GTP-U, NGAP	Routing and tunnel analysis
+L4 Transport	TCP, UDP, QUIC	Loss, latency and retransmission
+L5 Session	SIP and session management	Session establishment analysis
+L6 Presentation	TLS and encoding	Handshake and encoding analysis
+L7 Application	HTTP, HTTPS, DNS, RTP	Application and voice quality
+
+
+Note that this is an engineering correlation model, not a claim that every telecom protocol maps exactly to one OSI layer.
+6. Protocol coverage roadmap
+Phase A — Initial protocols
+- TCP.
+- UDP.
+- IPv4.
+- IPv6.
+- DNS.
+- HTTP.
+- HTTPS.
+- TLS.
+- ICMP.
+Phase B — Advanced communication protocols
+- QUIC.
+- HTTP/2.
+- HTTP/3.
+- SIP.
+- RTP.
+- RTCP.
+- SRTP.
+- WebSocket.
+Phase C — Telecom-specific protocols
+- GTP-U.
+- GTP-C.
+- PFCP.
+- NGAP.
+- NAS.
+- SCTP.
+- Diameter.
+- RRC.
+- F1AP.
+- E1AP.
+- XnAP.
+- S1AP.
+- GTP-based roaming and interconnection analysis.
+We should implement protocol support incrementally and distinguish packet-level visibility from information that requires encrypted session access or operator-specific telemetry.
+PART 5 — FUTURE TELECOM TECHNOLOGIES
+7. Future features and expansion
+We should design the architecture to accommodate these technologies without promising unsupported capabilities in the first release.
+Feature	Real-world application	Planned release
+Intelligent VoNR	Reduce voice degradation	1.0
+TCP/IP Intelligence	Identify connectivity issues	1.0
+End-to-End QoE	Measure actual user experience	1.0
+Smart Handover Intelligence	Investigate mobility failures	1.5
+Network Slicing Assurance	Monitor slice performance	1.5
+AI-Native Networking	Intelligent network management	2.0
+Network Digital Twin	Virtual network testing	2.0
+Autonomous Recovery	Controlled network correction	2.0
+Telecom Security Intelligence	Detect abnormal signalling and traffic	2.0
+Network Energy Intelligence	Improve energy efficiency	2.0
+Non-Terrestrial Networks	Satellite connectivity assurance	3.0
+Integrated Sensing and Communication	Future 6G applications	3.0
+Semantic Communication Research	Intent-aware communication analysis	3.0
+Multi-Operator Intelligence	Cross-network service quality	3.0
+
+
+Additional commercial modules
+We can eventually develop:
+- NEXUS-VOICE — Voice quality assurance.
+- NEXUS-PROTOCOL — Protocol intelligence.
+- NEXUS-MOBILITY — Handover and mobility intelligence.
+- NEXUS-SECURE — Telecom security.
+- NEXUS-TWIN — Network digital twin.
+- NEXUS-AUTO — Autonomous network optimization.
+These should share the same core platform and identity system.
+PART 6 — ENTERPRISE TECHNOLOGY STACK
+8. Technology selection
+This is my recommended stack to standardize.
+Layer	Technology	Responsibility
+Frontend	Angular + TypeScript	Enterprise UI
+UI Components	Angular Material	Consistent interface
+Visualization	Apache ECharts	Network charts and topology
+Backend	Golang	High-performance services
+AI/Analytics	Python	Prediction and causal intelligence
+API Framework	FastAPI	Python service APIs
+API Contract	OpenAPI 3.0	REST API specification
+Event Contract	AsyncAPI	Event-driven interfaces
+Database	PostgreSQL	Transactional data
+Time Series	TimescaleDB	Network KPIs
+Cache	Redis	Caching and coordination
+Messaging	Apache Kafka	Event streaming
+Authentication	Keycloak	Identity and access management
+Containerization	Docker	Application packaging
+Orchestration	Kubernetes	Service management
+Packaging	Helm	Kubernetes deployment
+GitOps	Argo CD	Deployment synchronization
+Monitoring	Prometheus	Metrics
+Visualization	Grafana	Operational dashboards
+Tracing	OpenTelemetry	Distributed tracing
+
+
+Open-source integration tools
+Tool	Purpose
+Open5GS	5G Core laboratory
+srsRAN	Cellular network laboratory
+Wireshark	Protocol inspection
+TShark	Automated packet analysis
+Scapy	Packet processing
+GNS3	Network simulation
+Containerlab	Network topology laboratories
+Mininet	Network emulation
+
+
+We must review the licences and commercial usage conditions of each dependency before including it in a commercial distribution.
+PART 7 — ENTERPRISE REPOSITORY STRUCTURE
+9. Master directory structure
+Repository:
+
+nexus-net-platform
+nexus-net-platform/
+│
+├── .gitlab/
+│   ├── ci/
+│   ├── issue_templates/
+│   └── merge_request_templates/
+│
+├── .devcontainer/
+│
+├── docs/
+│   ├── architecture/
+│   ├── architecture-decisions/
+│   ├── engineering/
+│   ├── product/
+│   ├── api/
+│   ├── protocols/
+│   ├── deployment/
+│   └── operations/
+│
+├── frontend/
+│   └── nexus-net-control-center/
+│       ├── src/
+│       │   ├── app/
+│       │   │   ├── core/
+│       │   │   ├── shared/
+│       │   │   ├── features/
+│       │   │   ├── layouts/
+│       │   │   └── guards/
+│       │   ├── assets/
+│       │   └── environments/
+│       ├── tests/
+│       └── Dockerfile
+│
+├── backend/
+│   ├── go-services/
+│   │   ├── network-data-gateway/
+│   │   ├── protocol-intelligence/
+│   │   ├── telecom-intelligence/
+│   │   ├── correlation-engine/
+│   │   ├── incident-management/
+│   │   └── notification-service/
+│   │
+│   └── python-services/
+│       ├── causal-intelligence/
+│       ├── prediction-engine/
+│       ├── quality-analytics/
+│       ├── ai-assistant/
+│       └── model-serving/
+│
+├── platform/
+│   ├── api-gateway/
+│   ├── identity-access-management/
+│   ├── configuration-management/
+│   ├── event-management/
+│   └── audit-management/
+│
+├── shared/
+│   ├── api-contracts/
+│   ├── event-schemas/
+│   ├── protocol-models/
+│   ├── error-codes/
+│   └── test-utilities/
+│
+├── integrations/
+│   ├── open5gs/
+│   ├── srsran/
+│   ├── oran/
+│   ├── prometheus/
+│   ├── kubernetes/
+│   └── camara/
+│
+├── testing/
+│   ├── karate/
+│   ├── performance/
+│   ├── security/
+│   ├── contract/
+│   ├── end-to-end/
+│   └── test-data/
+│
+├── infrastructure/
+│   ├── docker/
+│   ├── kubernetes/
+│   ├── helm/
+│   ├── terraform/
+│   └── monitoring/
+│
+├── security/
+│   ├── policies/
+│   ├── threat-models/
+│   └── compliance/
+│
+├── research/
+│   ├── invention-disclosures/
+│   ├── prior-art/
+│   ├── experiments/
+│   └── technical-research/
+│
+├── scripts/
+│   ├── development/
+│   ├── testing/
+│   ├── database/
+│   └── release/
+│
+├── .editorconfig
+├── .gitignore
+├── .dockerignore
+├── .gitlab-ci.yml
+├── CODEOWNERS
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── LICENSE
+├── Makefile
+├── README.md
+└── CHANGELOG.md
+
+Important architectural rule
+We will use a modular monorepo with independent service boundaries.
+
+Every production service must have:
+- Its own build process.
+- Its own tests.
+- Its own configuration.
+- Its own Dockerfile.
+- Its own health checks.
+- Its own API contracts.
+- Its own deployment configuration.
+We will create services only when their boundaries and responsibilities are justified.
+10. Go microservice architecture
+Every Go service follows Clean Architecture / Hexagonal Architecture.
+protocol-intelligence/
+│
+├── cmd/
+│   └── protocol-intelligence/
+│       └── main.go
+│
+├── internal/
+│   ├── domain/
+│   ├── application/
+│   ├── infrastructure/
+│   ├── interfaces/
+│   └── bootstrap/
+│
+├── api/
+├── configs/
+├── migrations/
+├── deployments/
+├── test/
+├── go.mod
+├── go.sum
+├── Makefile
+├── .golangci.yml
+└── README.md
+
+Domain logic must remain independent of databases, frameworks and external vendors.
+11. Python service architecture
+causal-intelligence/
+│
+├── src/
+│   └── nexus_causal/
+│       ├── domain/
+│       ├── application/
+│       ├── infrastructure/
+│       ├── interfaces/
+│       ├── algorithms/
+│       ├── models/
+│       ├── pipelines/
+│       └── bootstrap/
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   └── fixtures/
+│
+├── notebooks/
+├── configs/
+├── pyproject.toml
+├── Dockerfile
+├── pytest.ini
+└── README.md
+
+Production algorithms must be implemented in tested, version-controlled application modules rather than depending on research notebooks.
+PART 8 — ENTERPRISE DEVSECOPS
+12. Complete toolchain
+This is a mandatory part of our product engineering process.
+Engineering area	Tool
+Source control	GitLab
+CI/CD	GitLab CI/CD
+Code quality	SonarQube
+Code coverage	Codecov
+Container security	Trivy
+Dependency security	Trivy + Renovate
+Secret detection	Gitleaks
+Infrastructure scanning	Checkov
+Go testing	Go test
+Python testing	Pytest
+Angular testing	Angular testing tools
+API testing	Karate
+Browser testing	Playwright
+Performance testing	k6
+Chaos testing	LitmusChaos
+Container registry	GitLab Container Registry
+Deployment	Helm
+GitOps	Argo CD
+
+
+Complete CI/CD pipeline
+                 CODE PUSH
+                     |
+                     v
+                 GITLAB CI
+                     |
+                     v
+              SOURCE VALIDATION
+                     |
+                     v
+                UNIT TESTING
+                     |
+                     v
+                CODE COVERAGE
+                     |
+                     v
+                SONARQUBE
+                     |
+                     v
+               SECURITY SCANNING
+                     |
+                     v
+                BUILD SERVICES
+                     |
+                     v
+              DOCKER IMAGE BUILD
+                     |
+                     v
+                TRIVY SCAN
+                     |
+                     v
+              SBOM GENERATION
+                     |
+                     v
+               KARATE TESTING
+                     |
+                     v
+              PERFORMANCE TEST
+                     |
+                     v
+               QUALITY GATES
+                     |
+                     v
+              CONTAINER REGISTRY
+                     |
+                     v
+              STAGING DEPLOYMENT
+                     |
+                     v
+               E2E / SMOKE TESTS
+                     |
+                     v
+              MANUAL APPROVAL
+                     |
+                     v
+             PRODUCTION DEPLOYMENT
+                     |
+                     v
+               POST-DEPLOYMENT
+                  VALIDATION
+
+Quality gates
+Metric	Target
+Go unit test coverage	80%
+Python unit test coverage	80%
+Angular coverage	80%
+New code coverage	85%
+Critical Sonar issues	0
+Unresolved critical vulnerabilities	0
+Exposed secrets	0
+Critical API tests	100% passing
+Critical integration tests	100% passing
+
+
+These are initial internal release policies. We should also monitor false positives, security exceptions and test effectiveness.
+CI/CD implementation rules
+1. Reusable GitLab CI templates.
+2. Immutable Docker image tags and digests.
+3. Automated security gates.
+4. Automated testing before publishing.
+5. Signed container images.
+6. SBOM generation.
+7. Protected production deployment.
+8. Approval-based release promotion.
+9. Rollback support.
+10. Deployment audit history.
+PART 9 — TESTING STRATEGY
+13. Complete testing pyramid
+Testing category	Tool	Purpose
+Unit	Go test, Pytest	Business logic
+Component	Angular tests	Frontend components
+Integration	Testcontainers	Database, Kafka and Redis
+API	Karate	REST API validation
+Contract	OpenAPI validation	API compatibility
+E2E	Playwright	Complete user workflows
+Performance	k6	Throughput and latency
+Security	Trivy, Gitleaks	Security assurance
+Chaos	LitmusChaos	Failure and recovery
+Protocol	TShark, Scapy	Packet and protocol correctness
+Telecom lab	Open5GS, srsRAN	5G network scenarios
+
+
+Initial telecom test scenarios
+We should maintain a permanent regression test library.
+Test ID	Scenario	Expected result
+TN-001	TCP retransmission increase	Detect transport degradation
+TN-002	DNS lookup failure	Identify DNS failure
+TN-003	SIP registration failure	Identify signalling problem
+TN-004	RTP packet loss	Report voice quality degradation
+TN-005	UPF overload	Identify core network issue
+TN-006	Kafka consumer lag	Identify event processing delay
+TN-007	Kubernetes pod crash	Identify service failure
+TN-008	Database connection exhaustion	Identify storage dependency issue
+TN-009	High network latency	Correlate communication degradation
+TN-010	Handover failure	Investigate mobility issue
+
+
+Every test should contain reproducible input, expected output, actual output, evidence, execution time and regression status.
+PART 10 — SECURITY AND ENTERPRISE READINESS
+14. Security architecture
+We should design security into the product rather than add it later.
+Required capabilities
+- RBAC and least-privilege access.
+- Secure authentication.
+- TLS for service communication.
+- Encryption at rest.
+- Secrets management.
+- Audit trails.
+- Tenant isolation.
+- API rate limiting.
+- Input validation.
+- Network segmentation.
+- Container security.
+- Dependency vulnerability management.
+- Secure software development lifecycle.
+Telecom-specific security
+Additional capabilities:
+- Signalling anomaly detection.
+- Abnormal GTP traffic detection.
+- DDoS traffic pattern detection.
+- Suspicious session creation.
+- Network-function availability monitoring.
+- Control-plane overload detection.
+We should use passive monitoring initially. Automated blocking or network configuration changes must require explicit authorization and safeguards.
+PART 11 — PRODUCT ROADMAP
+15. Development milestones: Month 0 to Month 12
+Phase	Timeline	Deliverable
+P0	Weeks 1–3	Product research, architecture and patent landscape
+P1	Month 1	Repository and engineering foundation
+P2	Month 2	Protocol Intelligence Engine
+P3	Month 3	Telecom Data Gateway
+P4	Month 4	Cross-Layer Correlation
+P5	Month 5	Causal Root Cause Intelligence
+P6	Month 6	Voice and Data Quality Engine
+P7	Month 7	Predictive Intelligence
+P8	Month 8	Network Digital Twin
+P9	Month 9	Controlled Optimization
+P10	Month 10	Telecom Security Intelligence
+P11	Month 11	Multi-vendor integration
+P12	Month 12	Product demonstration and pilot
+
+
+16. First 90-day detailed development plan
+Month 1 — Enterprise foundation
+Week 1
+- Product requirements.
+- Architecture documentation.
+- Technology decisions.
+- Patent landscape research.
+- Repository initialization.
+Week 2
+- Angular application.
+- Go service template.
+- Python service template.
+- PostgreSQL and Redis.
+- Docker Compose.
+Week 3
+- GitLab CI/CD.
+- SonarQube.
+- Trivy.
+- Codecov.
+- Gitleaks.
+- Unit testing.
+Week 4
+- Karate integration.
+- Docker build.
+- OpenAPI documentation.
+- Initial dashboard.
+- Deployment and smoke tests.
+Deliverable: An enterprise-ready engineering foundation.
+Month 2 — Protocol intelligence
+Week 5–6
+- PCAP upload.
+- Packet metadata extraction.
+- TCP analysis.
+- UDP analysis.
+- IP analysis.
+Week 7
+- DNS analysis.
+- TLS analysis.
+- HTTP analysis.
+Week 8
+- Protocol APIs.
+- Packet investigation interface.
+- Test automation.
+- Performance testing.
+Deliverable: Working Protocol Doctor.
+Month 3 — Telecom integration
+Week 9
+- Open5GS laboratory integration.
+- Telecom event ingestion.
+Week 10
+- RAN and Core telemetry.
+- UPF monitoring.
+- Network topology.
+Week 11
+- Initial cross-layer correlation.
+- Incident generation.
+Week 12
+- Root cause investigation.
+- Angular visualization.
+- End-to-end demonstration.
+Deliverable: Initial NEXUS-NET 1.0 prototype.
+PART 12 — INTELLECTUAL PROPERTY AND PATENT STRATEGY
+17. Protecting the invention
+Since individual invention and ownership are important to your objective, we need a formal IP workstream.
+Proposed invention areas
+ID	Invention concept	Research priority
+INV-01	Cross-Layer Communication Fingerprinting	Very high
+INV-02	Propagation-Aware Root Cause Analysis	Very high
+INV-03	Predictive Communication Degradation	High
+INV-04	Risk-Aware Network Recovery	Very high
+INV-05	Cross-Vendor Protocol Correlation	High
+INV-06	Autonomous Quality Verification	High
+
+
+IP workflow
+Identify Technical Problem
+          |
+          v
+Research Existing Solutions
+          |
+          v
+Search Existing Patents
+          |
+          v
+Identify Technical Differentiation
+          |
+          v
+Prepare Invention Disclosure
+          |
+          v
+Develop Technical Prototype
+          |
+          v
+Record Experimental Results
+          |
+          v
+Patent Professional Review
+          |
+          v
+Filing Strategy
+
+Research resources:
+- WIPO PATENTSCOPE
+- Google Patents
+- Indian Patent Office
+Important ownership conditions:
+1. Your original invention must satisfy applicable patentability requirements.
+2. Open-source licences must be reviewed.
+3. Existing patents must be investigated.
+4. Your employment agreement and Capgemini's IP policies must be reviewed before independent commercialization.
+5. Keep independently developed code, research records and equipment.
+6. Avoid publicly disclosing potentially patentable details before obtaining professional filing advice.
+A software product or AI algorithm is not automatically patentable in India. Section 3(k) requires particular attention.
+PART 13 — COMMERCIAL STRATEGY
+18. Target customers
+Customer segment	Potential product
+Jio	5G/6G quality intelligence
+Airtel	Network assurance and protocol intelligence
+Vodafone Idea	Network troubleshooting
+Telecom equipment vendors	Multi-vendor integration
+Internet service providers	Broadband quality intelligence
+Private 5G operators	Enterprise network assurance
+Data centres	IP network intelligence
+Satellite providers	NTN quality assurance
+
+
+These are potential customer segments, not confirmed commercial opportunities.
+Revenue models
+1. Annual enterprise licence.
+2. On-premises software licence.
+3. SaaS subscription.
+4. Per-node or per-network licensing.
+5. API-based usage pricing.
+6. Integration and support contracts.
+Client demonstration strategy
+We should demonstrate a complete scenario:
+1. A simulated 5G user experiences poor internet.
+2. NEXUS-NET receives network and protocol telemetry.
+3. It detects abnormal TCP retransmissions.
+4. It correlates UPF and transport events.
+5. It identifies probable root causes.
+6. It simulates corrective actions.
+7. It requests operator approval.
+8. It applies an authorized change in the laboratory.
+9. It measures before-and-after performance.
+This is the kind of demonstration that can generate serious technical discussions with telecom clients.
+PART 14 — RELEASE STRATEGY
+19. Product evolution
+Version	Product vision	Main capabilities
+0.1	Engineering Foundation	Repository, CI/CD, infrastructure
+0.2	Protocol Intelligence	TCP/IP and packet analysis
+0.3	Telecom Intelligence	4G/5G telemetry
+0.5	Cross-Layer Intelligence	Event correlation and RCA
+0.8	Predictive Quality	Voice/data quality prediction
+1.0	Commercial Pilot	Integrated telecom intelligence
+1.5	Advanced Assurance	Predictive monitoring and SLA
+2.0	Autonomous Operations	Digital twin and controlled recovery
+3.0	Next-Generation Networks	6G research and NTN
+4.0	Future Communication Intelligence	AI-native and sensing-enabled networks
+
+
+PART 15 — ENGINEERING GOVERNANCE
+20. Documents to maintain throughout development
+We should establish the following documents as permanent engineering records.
+Document	Purpose
+PRODUCT_VISION.md	Overall product vision
+PRODUCT_REQUIREMENTS.md	Functional requirements
+SYSTEM_ARCHITECTURE.md	Overall architecture
+ENGINEERING_STANDARDS.md	Coding and development rules
+API_STANDARDS.md	API design requirements
+TESTING_STRATEGY.md	Testing requirements
+DEVSECOPS_STRATEGY.md	CI/CD and security
+SECURITY_ARCHITECTURE.md	Security controls
+DATABASE_DESIGN.md	Database standards
+EVENT_SCHEMA.md	Kafka event contracts
+DEPLOYMENT_GUIDE.md	Deployment instructions
+DEVELOPMENT_ROADMAP.md	Milestones
+ADR/	Architecture decision records
+INVENTION_DISCLOSURE/	Potential inventions
+
+
+Engineering rules
+Every feature must have:
+- Requirements.
+- Architecture/design.
+- API contract where applicable.
+- Implementation.
+- Unit tests.
+- Integration tests.
+- Security validation.
+- Code coverage.
+- Documentation.
+- CI/CD validation.
+- Acceptance criteria.
+Nothing should be merged into the production branch without passing the mandatory quality gates.
+PART 16 — FINAL EXECUTION PLAN
+21. What we will actually do, in order
+I recommend freezing the following execution sequence.
+Order	Activity	Status
+1	Finalize product vision	Defined
+2	Define product requirements	Pending
+3	Research patent landscape	Pending
+4	Finalize system architecture	Proposed
+5	Finalize enterprise repository structure	Proposed
+6	Initialize GitLab repository	Pending
+7	Configure Angular	Pending
+8	Configure Go and Python foundations	Pending
+9	Configure PostgreSQL, Redis and Kafka	Pending
+10	Configure SonarQube	Pending
+11	Configure Trivy and Gitleaks	Pending
+12	Configure Codecov	Pending
+13	Configure Karate and Playwright	Pending
+14	Configure GitLab CI/CD	Pending
+15	Develop Protocol Intelligence Engine	Pending
+16	Develop Telecom Intelligence Engine	Pending
+17	Develop Cross-Layer Correlation	Pending
+18	Develop Causal Intelligence	Pending
+19	Develop Quality Intelligence	Pending
+20	Develop predictive and autonomous features	Pending
+21	Conduct telecom laboratory validation	Pending
+22	Prepare client demonstration	Pending
+23	Conduct pilot and commercial evaluation	Pending
+
+
+22. Final product vision
+I would make this the central statement of the entire project:
+NEXUS-NET — Making Every Communication Intelligent.
+
+A next-generation telecom intelligence platform designed to understand communication across network layers, identify failures before they affect users, predict service degradation and enable safe, autonomous network optimization.
+
+Our long-term ambition is to contribute to a future where communication networks are not merely monitored, but continuously understood, verified and intelligently improved.
+
+My recommendation for the very first milestone
+Before we write any business logic, let's complete these five deliverables:
+1. Enterprise repository: Create the complete directory structure.
+2. Architecture documentation: Finalize component boundaries and communication patterns.
+3. Engineering standards: Establish coding, testing, security and branching policies.
+4. DevSecOps foundation: Configure GitLab, SonarQube, Trivy, Codecov and Karate.
+5. Product requirements: Define the first Protocol Intelligence release.
+The first milestone is not to build an AI model. It is to establish a professional engineering foundation on which a real telecom product can be developed, tested, secured, deployed and commercially maintained.
+
+That is how I would start NEXUS-NET.

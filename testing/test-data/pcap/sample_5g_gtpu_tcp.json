@@ -1,0 +1,53 @@
+{
+  "trace_id": "TRACE-5G-LAB-MUMBAI-001",
+  "source_node": "gNodeB-104",
+  "destination_node": "UPF-EDGE-01",
+  "capture_duration_seconds": 60,
+  "interface": "N3 (n3_eth1)",
+  "tunnel_protocol": "GTP-U",
+  "encapsulated_protocol": "TCP/IP",
+  "packets": [
+    {
+      "packet_id": "PKT-001",
+      "timestamp_offset_ms": 12.4,
+      "teid": "0x0000a41f",
+      "src_ip": "192.168.10.45",
+      "dst_ip": "104.21.55.10",
+      "src_port": 54102,
+      "dst_port": 443,
+      "tcp_seq": 1000,
+      "tcp_ack": 2000,
+      "flags": "ACK",
+      "length_bytes": 1420,
+      "event": "NOMINAL_TRANSFER"
+    },
+    {
+      "packet_id": "PKT-002",
+      "timestamp_offset_ms": 14.1,
+      "teid": "0x0000a41f",
+      "src_ip": "10.200.0.1",
+      "dst_ip": "192.168.10.45",
+      "src_port": 443,
+      "dst_port": 54102,
+      "tcp_seq": 2000,
+      "tcp_ack": 2420,
+      "flags": "ACK, DUP-ACK#1",
+      "length_bytes": 66,
+      "event": "TCP_DUP_ACK_DROP_SUSPECTED"
+    },
+    {
+      "packet_id": "PKT-003",
+      "timestamp_offset_ms": 15.6,
+      "teid": "0x0000a41f",
+      "src_ip": "10.200.0.1",
+      "dst_ip": "192.168.10.45",
+      "src_port": 443,
+      "dst_port": 54102,
+      "tcp_seq": 2000,
+      "tcp_ack": 2420,
+      "flags": "ACK, DUP-ACK#2",
+      "length_bytes": 66,
+      "event": "FAST_RETRANSMIT_TRIGGER"
+    }
+  ]
+}

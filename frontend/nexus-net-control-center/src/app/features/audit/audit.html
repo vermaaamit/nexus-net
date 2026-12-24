@@ -1,0 +1,66 @@
+<div class="panel-card">
+        <div class="panel-card-header">
+          <div>
+            <h3>Cryptographic Governance & Audit Trail</h3>
+            <p class="subtitle-text">Immutable, tamper-evident log of all incoming telemetries, CCCI correlations, human approvals, and verification hashes</p>
+          </div>
+          <button class="btn-secondary" id="exportAuditBtn">Download Signed Audit Ledger</button>
+        </div>
+
+        <div class="table-container">
+          <table class="nexus-table">
+            <thead>
+              <tr>
+                <th>Audit ID</th>
+                <th>Timestamp (UTC)</th>
+                <th>Event Category</th>
+                <th>Actor / Engine</th>
+                <th>Action / Decision Description</th>
+                <th>Cryptographic SHA-256 Hash</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody">
+              <tr>
+                <td class="mono">AUD-99104</td>
+                <td>2026-11-21 17:48:12</td>
+                <td><span class="chip-red">INCIDENT_TRIGGER</span></td>
+                <td>Engine E04 (Cross-Layer Correlator)</td>
+                <td>Correlated UPF N3 packet drops with TCP duplicate ACKs on gNB-104</td>
+                <td class="mono hash-text">7f8a910c44e912b509fca9473821034c...</td>
+              </tr>
+              <tr>
+                <td class="mono">AUD-99105</td>
+                <td>2026-11-21 17:48:15</td>
+                <td><span class="chip-blue">RCA_CLASSIFIED</span></td>
+                <td>Engine E05 (CCCI Causal Engine)</td>
+                <td>Identified UPF-EDGE-01 buffer saturation as root cause (94.2% confidence)</td>
+                <td class="mono hash-text">3b194d80a13ef92bc70845a9142ec802...</td>
+              </tr>
+              <tr>
+                <td class="mono">AUD-99106</td>
+                <td>2026-11-21 17:50:02</td>
+                <td><span class="chip-green">ACTION_PROPOSED</span></td>
+                <td>Engine E09 (Autonomous Optimizer)</td>
+                <td>Generated action ACT-7712 (Dynamic N3 buffer resize & session migration)</td>
+                <td class="mono hash-text">a9c512e0984f47a1129bca039281745e...</td>
+              </tr>
+              <tr>
+                <td class="mono">AUD-99107</td>
+                <td>2026-11-21 17:51:20</td>
+                <td><span class="chip-amber">OPERATOR_APPROVAL</span></td>
+                <td>Amit Verma (Tier-3 Lead NetOps)</td>
+                <td>Digitally signed authorization for ACT-7712 deployment to APAC-MUMBAI-5G-LAB</td>
+                <td class="mono hash-text">921bc4f8902e4823158cda882143098f...</td>
+              </tr>
+              <tr>
+                <td class="mono">AUD-99108</td>
+                <td>2026-11-21 17:51:35</td>
+                <td><span class="chip-green">VERIFICATION_PASS</span></td>
+                <td>Engine E06 (Quality Verification)</td>
+                <td>Confirmed service recovery: TCP retransmission 0.78%, zero packet drops</td>
+                <td class="mono hash-text">e4521098bcad7134098254198274619a...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>

@@ -1,0 +1,113 @@
+<div class="panel-card">
+        <div class="panel-card-header">
+          <div>
+            <h3>Protocol Doctor & Real-Time Flow Metadata</h3>
+            <p class="subtitle-text">Authorized packet metadata analysis (E02 Engine) across TCP, UDP, DNS, TLS, GTP-U, SIP, and HTTP</p>
+          </div>
+          <div class="filter-actions">
+            <input type="text" class="input-search" id="protocolFilter" placeholder="Filter by Protocol (e.g., TCP, GTP-U, DNS)...">
+            <button class="btn-primary" id="btnIngestPcapModal" onclick="openModal('pcapModal')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Upload / Ingest PCAP
+            </button>
+            <button class="btn-secondary" id="exportPcapReport">Export Protocol PCAP Report</button>
+          </div>
+        </div>
+
+        <!-- Real-Time Packet Stream Table -->
+        <div class="table-container">
+          <table class="nexus-table" id="flowTable">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Protocol</th>
+                <th>Source IP : Port</th>
+                <th>Destination IP : Port</th>
+                <th>Flags / Subtype</th>
+                <th>RTT / Delta</th>
+                <th>Retransmit %</th>
+                <th>Status / Diagnosis</th>
+              </tr>
+            </thead>
+            <tbody id="flowTableBody">
+              <!-- Dynamically populated via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Detailed Packet Inspection Box -->
+        <div class="packet-inspector-box">
+          <div class="inspector-header">
+            <h4>Deep Packet Header Inspection: <span class="mono" id="inspectedPacketId">PKT-#48219 (TCP / GTP-U Decapsulated)</span></h4>
+            <span class="chip-red">ANOMALY DETECTED</span>
+          </div>
+          <div class="inspector-panes">
+            <div class="pane-decode">
+              <pre class="decode-text">
+Frame 48219: 1420 bytes on wire (11360 bits), 1420 bytes captured
+Ethernet II, Src: Cisco_82:3a:11 (00:1b:21:82:3a:11), Dst: Nexus_UPF (02:42:ac:11:00:02)
+Internet Protocol Version 4, Src: 10.10.1.104 (gNodeB-104), Dst: 10.200.0.1 (UPF-EDGE-01)
+User Datagram Protocol, Src Port: 2152, Dst Port: 2152 (GTP-U)
+GPRS Tunneling Protocol User Plane:
+    [Flags: 0x30 (v1, Protocol Type GTP, Extension Header Present)]
+    Message Type: G-PDU (0xff)
+    Length: 1376
+    TEID: 0x0000a41f (Session Bearer 42015)
+Internet Protocol Version 4 (Encapsulated Payload):
+    Src: 192.168.10.45 (5G Mobile UE), Dst: 104.21.55.10 (Akamai Video CDN)
+Transmission Control Protocol:
+    Src Port: 54102, Dst Port: 443 [ACK] Seq=14201 Ack=31201 Win=4096 [TCP Dup ACK 48215#3]
+    [Expert Info (Warning/Sequence): This is a duplicate ACK frame; suspected downstream packet drop]
+              </pre>
+            </div>
+            <div class="pane-hex">
+              <pre class="hex-text">
+0000   02 42 ac 11 00 02 00 1b 21 82 3a 11 08 00 45 00   .B......!.:...E.
+0010   05 8c a1 2f 40 00 40 11 b9 21 0a 0a 01 68 0a c8   .../@.@..!...h..
+0020   00 01 08 68 08 68 05 78 00 00 30 ff 05 60 00 00   ...h.h.x..0..`..
+0030   a4 1f 85 01 00 00 45 00 05 50 c2 10 40 00 3f 06   ......E..P..@.?.
+0040   88 34 c0 a8 0a 2d 68 15 37 0a d3 56 01 bb 00 00   .4...-h.7..V....
+0050   37 79 00 00 79 e1 80 10 10 00 1f e2 00 00 01 01   7y..y...........
+              </pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART 4: Protocol Coverage Roadmap & 7 OSI Layers Breakdown -->
+        <div style="margin-top:20px; border-top:1px solid #e2e8f0; padding-top:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <div>
+              <h4 style="margin:0; font-size:13px; color:#0f172a;">PART 4 — Protocol Coverage Architecture & Phased Roadmap</h4>
+              <p style="margin:2px 0 0; font-size:11px; color:#64748b;">Seven OSI layers correlated with 3GPP 4G/5G stacks across Phase A (Initial), Phase B (Advanced), and Phase C (Telecom-Specific)</p>
+            </div>
+            <button class="btn-secondary" onclick="openMasterPlanModal('part4')">Inspect Coverage Matrix →</button>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-bottom:16px;">
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <strong style="color:#0369a1; font-size:12px;">Phase A — Initial Protocols</strong>
+                <span class="card-chip chip-green" style="font-size:9px;">OPERATIONAL</span>
+              </div>
+              <p style="font-size:11px; color:#475569; margin:0 0 6px;">TCP, UDP, IPv4, IPv6, DNS, HTTP/HTTPS, TLS 1.2/1.3, ICMP</p>
+              <div style="font-size:10px; color:#64748b;" id="phaseATelemetryCount">Ingested: 106,942 packets</div>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <strong style="color:#0369a1; font-size:12px;">Phase B — Advanced Protocols</strong>
+                <span class="card-chip chip-green" style="font-size:9px;">OPERATIONAL</span>
+              </div>
+              <p style="font-size:11px; color:#475569; margin:0 0 6px;">QUIC, HTTP/2, HTTP/3, SIP, RTP, RTCP, SRTP, WebSocket</p>
+              <div style="font-size:10px; color:#64748b;" id="phaseBTelemetryCount">Active Dialogs: 980 SIP / 412 RTP</div>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <strong style="color:#0369a1; font-size:12px;">Phase C — Telecom-Specific</strong>
+                <span class="card-chip chip-green" style="font-size:9px;">OPERATIONAL</span>
+              </div>
+              <p style="font-size:11px; color:#475569; margin:0 0 6px;">GTP-U, GTP-C, PFCP, NGAP, NAS, SCTP, Diameter, RRC, F1AP, XnAP</p>
+              <div style="font-size:10px; color:#64748b;" id="phaseCTelemetryCount">Decoded: 58,310 GTP-U / 1,420 PFCP</div>
+            </div>
+          </div>
+        </div>
+      </div>

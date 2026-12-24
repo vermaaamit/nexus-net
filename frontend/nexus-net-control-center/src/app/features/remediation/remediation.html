@@ -1,0 +1,115 @@
+<div class="panel-card">
+        <div class="panel-card-header">
+          <div>
+            <div class="hero-tag">ENGINE E09: AUTONOMOUS OPTIMIZATION & VERIFICATION</div>
+            <h3>Governed Closed-Loop Remediation Console</h3>
+            <p class="subtitle-text">Operator-supervised corrective action with strict blast radius controls and automated post-action verification</p>
+          </div>
+          <span class="badge-pending-approval" id="actionStatusBadge">AWAITING TIER-3 APPROVAL</span>
+        </div>
+
+        <div class="remediation-main-layout">
+          <!-- Action Plan Details -->
+          <div class="action-proposal-card">
+            <div class="action-header">
+              <h4>Candidate Remediation Action: <span class="mono">ACT-7712-UPF-REBALANCE</span></h4>
+              <span class="risk-badge risk-low">RISK LEVEL: LOW</span>
+            </div>
+
+            <div class="action-specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">Proposed Action:</span>
+                <span class="spec-value">Dynamic N3 Buffer Resizing & QoS Flow Rebalance</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Target Network Function:</span>
+                <span class="spec-value mono">UPF-EDGE-01 (N3 Interface n3_eth1)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Secondary Route:</span>
+                <span class="spec-value mono">UPF-EDGE-02 (Hot Standby, 12% Load)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Blast Radius:</span>
+                <span class="spec-value">Restricted to gNB-104 Subnet Only (Zero Core Impact)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Safety & Rollback:</span>
+                <span class="spec-value text-green">Automated Rollback within 30s if KPIs degrade</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Expected Outcome:</span>
+                <span class="spec-value text-green">TCP Retransmission &lt; 0.9%, Latency drops from 298ms to 18ms</span>
+              </div>
+            </div>
+
+            <!-- Operator Authorization Buttons -->
+            <div class="authorization-bar">
+              <div class="auth-audit-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Cryptographic Audit Trail: SHA-256 Multi-Party Signed • Zero-Trust Guardrails Enforced</span>
+              </div>
+              <div class="auth-buttons">
+                <button class="btn-secondary" id="btnSimulateDryRun">Dry-Run Simulation</button>
+                <button class="btn-primary-large" id="btnAuthorizeAction">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  Approve & Execute Action
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-Time Before vs After Quality Verification (INV-06) -->
+          <div class="verification-panel">
+            <div class="v-header">
+              <h4>Before vs. After Quality Verification (INV-06)</h4>
+              <span class="card-chip chip-green" id="vStateBadge">VERIFICATION READY</span>
+            </div>
+
+            <div class="before-after-grid">
+              <div class="ba-card before">
+                <span class="ba-title">BEFORE REMEDIATION</span>
+                <div class="ba-metric">
+                  <span class="ba-label">TCP Retransmit:</span>
+                  <span class="ba-val text-red" id="baRetransBefore">8.42%</span>
+                </div>
+                <div class="ba-metric">
+                  <span class="ba-label">End-to-End Latency:</span>
+                  <span class="ba-val text-red" id="baLatencyBefore">298 ms</span>
+                </div>
+                <div class="ba-metric">
+                  <span class="ba-label">Packet Drop Rate:</span>
+                  <span class="ba-val text-red" id="baDropBefore">6.24%</span>
+                </div>
+              </div>
+
+              <div class="ba-divider-arrow">➔</div>
+
+              <div class="ba-card after">
+                <span class="ba-title">AFTER REMEDIATION (POST-VERIFY)</span>
+                <div class="ba-metric">
+                  <span class="ba-label">TCP Retransmit:</span>
+                  <span class="ba-val text-green" id="baRetransAfter">0.78%</span>
+                </div>
+                <div class="ba-metric">
+                  <span class="ba-label">End-to-End Latency:</span>
+                  <span class="ba-val text-green" id="baLatencyAfter">16.4 ms</span>
+                </div>
+                <div class="ba-metric">
+                  <span class="ba-label">Packet Drop Rate:</span>
+                  <span class="ba-val text-green" id="baDropAfter">0.01%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="verification-result-box" id="verificationOutcome">
+              <span class="outcome-icon text-green">✓</span>
+              <div class="outcome-text">
+                <strong>Autonomous Quality Verification Succeeded:</strong>
+                Service restored to nominal profile. Customer QoE MOS score recovered to 4.45. Zero unintended side-effects detected across adjacent slices.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>

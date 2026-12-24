@@ -1,0 +1,165 @@
+<!-- Quick Metric Ribbons -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="card-header">
+            <span class="card-title">Network Availability SLA</span>
+            <span class="card-chip chip-green">NOMINAL</span>
+          </div>
+          <div class="metric-display">
+            <span class="metric-number">99.982%</span>
+            <span class="metric-trend trend-up">▲ +0.012% vs last week</span>
+          </div>
+          <div class="card-footer-info">Commitment: 99.950% | Breach Risk: Negligible</div>
+        </div>
+
+        <div class="metric-card warning-accent">
+          <div class="card-header">
+            <span class="card-title">Correlated Cross-Layer Incidents</span>
+            <span class="card-chip chip-red" id="incidentChip">1 ACTIVE</span>
+          </div>
+          <div class="metric-display">
+            <span class="metric-number" id="incidentCount">1</span>
+            <span class="metric-trend trend-down" id="incidentSub">UPF N3 Buffer Congestion</span>
+          </div>
+          <div class="card-footer-info">Root cause identified with 94.2% confidence</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="card-header">
+            <span class="card-title">Average TCP Retransmission Rate</span>
+            <span class="card-chip chip-amber" id="tcpRetransChip">ELEVATED</span>
+          </div>
+          <div class="metric-display">
+            <span class="metric-number" id="tcpRetransVal">8.42%</span>
+            <span class="metric-trend trend-down">Normal SLA &lt; 1.5%</span>
+          </div>
+          <div class="card-footer-info">Concentrated in 5G Slice eMBB-Sub-104</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="card-header">
+            <span class="card-title">Voice & Real-Time MOS Score</span>
+            <span class="card-chip chip-green">GOOD</span>
+          </div>
+          <div class="metric-display">
+            <span class="metric-number" id="mosScore">4.28</span>
+            <span class="metric-trend trend-up">Target &gt; 4.0 (VoNR / SIP)</span>
+          </div>
+          <div class="card-footer-info">RTP Packet Loss: 0.12% | Jitter: 4.8ms</div>
+        </div>
+      </div>
+
+      <!-- Split Layout: Live Cross-Layer Event Stream + Topology Summary -->
+      <div class="dashboard-split-layout">
+        <!-- Left: Active Incident Investigation Card -->
+        <div class="panel-card flex-2">
+          <div class="panel-card-header">
+            <div class="header-title-group">
+              <span class="badge-critical">CRITICAL INCIDENT</span>
+              <h3>INC-2026-9041: 5G eMBB Subscriber Data Degradation & Latency Spike</h3>
+            </div>
+            <button class="btn-secondary" onclick="switchTab('causal')">Investigate in CCCI Engine →</button>
+          </div>
+          <div class="incident-summary-content">
+            <div class="incident-meta-grid">
+              <div><strong>Detected At:</strong> <span class="mono">2026-11-21 17:48:12 UTC</span></div>
+              <div><strong>Primary Symptom:</strong> <span class="text-red">High L4 TCP Retransmissions (8.4%) & L7 RTT Spike</span></div>
+              <div><strong>Affected Domain:</strong> <span class="mono">Radio gNB-104 → UPF-EDGE-01 → N6 Gateway</span></div>
+              <div><strong>Root Cause Finding:</strong> <span class="text-green font-semibold">UPF N3 Buffer Ring Saturation (GTP-U Microburst)</span></div>
+            </div>
+
+            <!-- Mini Cross-Layer Evidence Strip -->
+            <div class="evidence-strip">
+              <div class="strip-node verified">
+                <div class="node-layer">L1-L2 RF</div>
+                <div class="node-detail">gNodeB SINR 28.5dB (Healthy)</div>
+                <div class="node-tag">Observed Fact</div>
+              </div>
+              <div class="strip-arrow">➔</div>
+              <div class="strip-node root-cause-pulsing">
+                <div class="node-layer">L3 Core / UPF</div>
+                <div class="node-detail">UPF N3 Buffer Overrun (6.2% Drops)</div>
+                <div class="node-tag root-tag">Probable Origin (94.2%)</div>
+              </div>
+              <div class="strip-arrow">➔</div>
+              <div class="strip-node affected">
+                <div class="node-layer">L4 Transport</div>
+                <div class="node-detail">TCP Congestion Window Collapse</div>
+                <div class="node-tag">Secondary Effect</div>
+              </div>
+              <div class="strip-arrow">➔</div>
+              <div class="strip-node affected">
+                <div class="node-layer">L7 App</div>
+                <div class="node-detail">HTTP Download Latency +280ms</div>
+                <div class="node-tag">Customer Symptom</div>
+              </div>
+            </div>
+
+            <div class="remediation-prompt-box">
+              <div class="prompt-text">
+                <strong>Recommended Autonomous Action:</strong> Reschedule UPF N3 QoS Queue Buffer & Divert 30% eMBB sessions to standby <span class="mono">UPF-EDGE-02</span>.
+              </div>
+              <button class="btn-primary" onclick="switchTab('remediation')">Review & Authorize Action</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Real-time Protocol & Domain Health Distribution -->
+        <div class="panel-card flex-1">
+          <div class="panel-card-header">
+            <h3>Layer Health Distribution</h3>
+            <span class="card-chip chip-blue">7 OSI / 3GPP LAYERS</span>
+          </div>
+          <div class="layer-health-list">
+            <div class="layer-row">
+              <span class="layer-name">L7 Application (DNS, HTTP/3, RTP)</span>
+              <div class="layer-bar-bg"><div class="layer-bar-fill fill-amber" style="width: 72%;"></div></div>
+              <span class="layer-status text-amber">72% Degradation</span>
+            </div>
+            <div class="layer-row">
+              <span class="layer-name">L6 Presentation (TLS 1.3 Handshake)</span>
+              <div class="layer-bar-bg"><div class="layer-bar-fill fill-green" style="width: 98%;"></div></div>
+              <span class="layer-status text-green">98% Nominal</span>
+            </div>
+            <div class="layer-row">
+              <span class="layer-name">L5 Session (SIP / 5G Session Mgmt)</span>
+              <div class="layer-bar-bg"><div class="layer-bar-fill fill-green" style="width: 96%;"></div></div>
+              <span class="layer-status text-green">96% Nominal</span>
+            </div>
+            <div class="layer-row">
+              <span class="layer-name">L4 Transport (TCP Retransmit, QUIC)</span>
+              <div class="layer-bar-bg"><div class="layer-bar-fill fill-red" style="width: 61%;"></div></div>
+              <span class="layer-status text-red">61% Critical</span>
+            </div>
+            <div class="layer-row">
+              <span class="layer-name">L3 Network (GTP-U, IP Routing, PFCP)</span>
+              <div class="layer-bar-bg"><div class="layer-bar-fill fill-red" style="width: 58%;"></div></div>
+              <span class="layer-status text-red">58% High Alert</span>
+            </div>
+            <div class="layer-row">
+              <span class="layer-name">L2 Data Link (MAC, RLC, PDCP, VLAN)</span>
+              <div class="layer-bar-bg"><div class="layer-bar-fill fill-green" style="width: 99%;"></div></div>
+              <span class="layer-status text-green">99% Nominal</span>
+            </div>
+            <div class="layer-row">
+              <span class="layer-name">L1 Physical (5G NR RF, SINR, Fiber)</span>
+              <div class="layer-bar-bg"><div class="layer-bar-fill fill-green" style="width: 99%;"></div></div>
+              <span class="layer-status text-green">99% Nominal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 Core Engines Real-Time Grid (Part 3 Matrix) -->
+      <div class="panel-card" style="margin-top:16px;">
+        <div class="panel-card-header">
+          <div>
+            <h3>NEXUS-NET 12 Core Engines Architecture (Part 3 Matrix)</h3>
+            <p class="subtitle-text">Modular, cloud-native telecom microservices: Release 1.0 (Core E01-E06), Release 1.5 (Assurance E07, E11, E12), Release 2.0 (Autonomous E08, E09, E10)</p>
+          </div>
+          <button class="btn-secondary" onclick="openMasterPlanModal('part3')">View Master Plan Modules →</button>
+        </div>
+        <div class="engine-matrix-grid" id="engineOverviewGrid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:12px; margin-top:10px;">
+          <!-- Dynamically populated via loadMasterPlanModules() -->
+        </div>
+      </div>

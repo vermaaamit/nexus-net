@@ -1,0 +1,239 @@
+<div class="panel-card hero-gradient-border">
+        <div class="panel-card-header">
+          <div>
+            <div class="hero-tag">CCCI PATENT-PENDING ALGORITHM (INV-01 & INV-02)</div>
+            <h3>Cross-Layer Causal Communication Intelligence (CCCI) Tree</h3>
+            <p class="subtitle-text">Empirical Directed Acyclic Graph (DAG) separating Verified Observations from Inferred Root Causes</p>
+          </div>
+          <div class="causal-confidence-meter">
+            <div class="confidence-circle">
+              <span class="conf-pct">94.2%</span>
+              <span class="conf-lbl">CONFIDENCE</span>
+            </div>
+            <div class="uncertainty-box">
+              <span class="unc-val">±5.8%</span>
+              <span class="unc-lbl">Uncertainty</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="causal-tree-container">
+          <!-- Root Cause Card -->
+          <div class="causal-step root-step">
+            <div class="step-indicator root-pulse">1</div>
+            <div class="step-card">
+              <div class="step-header">
+                <span class="badge-root">TRUE ROOT CAUSE</span>
+                <span class="layer-pill">LAYER 3 / 3GPP CORE UPF</span>
+              </div>
+              <h4>UPF N3 Ingress Buffer Ring Exhaustion</h4>
+              <p class="step-desc">
+                High-volume GTP-U traffic microburst on interface <span class="mono">n3_eth1</span> exceeded the hardware ring buffer of 4096 descriptors. 6.2% of packets dropped prior to decapsulation.
+              </p>
+              <div class="step-evidence">
+                <strong>Empirical Evidence:</strong>
+                <code>ethtool -S n3_eth1 | rx_dropped: 62410</code>, <code>GTP-U TEID collision rate: 0.00%</code>, <code>CPU core 3 softirq load: 99.1%</code>
+              </div>
+              <div class="step-badge-row">
+                <span class="evidence-tag fact">Observed Fact (Telemetry)</span>
+                <span class="evidence-tag conf">Confidence: 96.8%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="causal-connector-line">
+            <span class="line-propagation-label">Propagates to Transport Layer (RTT Inflation & Packet Deficit)</span>
+          </div>
+
+          <!-- Step 2: Transport Impact -->
+          <div class="causal-step">
+            <div class="step-indicator">2</div>
+            <div class="step-card">
+              <div class="step-header">
+                <span class="badge-impact">SECONDARY IMPACT</span>
+                <span class="layer-pill">LAYER 4 / TRANSPORT</span>
+              </div>
+              <h4>TCP Congestion Window (cwnd) Collapse & Spurious Retransmissions</h4>
+              <p class="step-desc">
+                Packet drops in the UPF triggered triplicate TCP duplicate ACKs across 840 active subscriber sessions. Senders entered Fast Retransmit, collapsing average cwnd from 64 KB to 4 KB.
+              </p>
+              <div class="step-evidence">
+                <strong>Empirical Evidence:</strong>
+                <code>Wireshark trace: TCP Dup ACK count: 14,890</code>, <code>TCP Retransmission Ratio: 8.42% (Normal: 0.8%)</code>
+              </div>
+              <div class="step-badge-row">
+                <span class="evidence-tag fact">Observed Fact (PCAP Analysis)</span>
+                <span class="evidence-tag conf">Confidence: 98.2%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="causal-connector-line">
+            <span class="line-propagation-label">Propagates to End-User Application Experience</span>
+          </div>
+
+          <!-- Step 3: Application Symptom -->
+          <div class="causal-step symptom-step">
+            <div class="step-indicator">3</div>
+            <div class="step-card">
+              <div class="step-header">
+                <span class="badge-symptom">CUSTOMER REPORTED SYMPTOM</span>
+                <span class="layer-pill">LAYER 7 / APPLICATION</span>
+              </div>
+              <h4>High Video Buffering & Degraded Web Browsing Throughput</h4>
+              <p class="step-desc">
+                HTTP/2 and HTTPS download speeds plummeted to 1.8 Mbps (target 100 Mbps). End-to-end user-perceived latency jumped from 18ms to 298ms.
+              </p>
+              <div class="step-evidence">
+                <strong>Empirical Evidence:</strong>
+                <code>DNS Resolution Time: 12ms (Normal)</code>, <code>HTTP TTFB (Time to First Byte): 310ms (Degraded)</code>
+              </div>
+              <div class="step-badge-row">
+                <span class="evidence-tag fact">Observed Fact (QoE Telemetry)</span>
+                <span class="evidence-tag conf">Confidence: 100%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Refuted Failure Vectors Table -->
+        <div class="hypotheses-evaluation-section">
+          <h4>Refuted Failure Vectors & Counter-Evidence Analysis</h4>
+          <table class="nexus-table">
+            <thead>
+              <tr>
+                <th>Evaluated Vector / Path</th>
+                <th>Domain Layer</th>
+                <th>Engine Verdict</th>
+                <th>Refuting Telemetry Evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>H-01: 5G Radio Link Deterioration / Shadowing</strong></td>
+                <td><span class="mono">L1 Physical / RF</span></td>
+                <td><span class="badge-discarded">DISCARDED</span></td>
+                <td>gNodeB reports nominal RSRP (-82 dBm), RSRQ (-10 dB), and SINR (+28.5 dB). Modulation at 256-QAM.</td>
+              </tr>
+              <tr>
+                <td><strong>H-02: Public DNS Server Unavailability</strong></td>
+                <td><span class="mono">L7 Application</span></td>
+                <td><span class="badge-discarded">DISCARDED</span></td>
+                <td>DNS query-response latency is 12ms with 0.0% lookup failure on 1.1.1.1 and 8.8.8.8.</td>
+              </tr>
+              <tr>
+                <td><strong>H-03: Transport Fiber Optic Cut / Degradation</strong></td>
+                <td><span class="mono">L2 Transport</span></td>
+                <td><span class="badge-discarded">DISCARDED</span></td>
+                <td>Fronthaul & Backhaul DWDM optical power at -3.2 dBm; zero CRC/FCS frame errors detected on Cisco ASR.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PART 2: FIVE PROPRIETARY TECHNOLOGY COMPONENTS (CCCI) -->
+        <div style="margin-top: 24px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <div>
+              <div class="hero-tag">PART 2 — PROPRIETARY TECHNOLOGY COMPONENTS</div>
+              <h4 style="font-size:14px; font-weight:700; color:#0f172a; margin:0;">Core CCCI Invention Architecture</h4>
+            </div>
+            <span class="card-chip chip-green">ALL 5 ENGINES OPERATIONAL</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:10px; margin-bottom:20px;">
+            <!-- Comp 1 -->
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px;">
+              <span style="font-size:10px; font-weight:800; color:#0284c7; display:block;">COMP-01</span>
+              <strong style="font-size:11px; display:block; margin:2px 0;">Cross-Layer Fingerprint</strong>
+              <p style="font-size:10px; color:#64748b; margin:0;">Establishes SHA-256 state signatures across communication layers.</p>
+              <span class="card-chip chip-green" style="font-size:9px; margin-top:6px; display:inline-block;">ACTIVE</span>
+            </div>
+            <!-- Comp 2 -->
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px;">
+              <span style="font-size:10px; font-weight:800; color:#0284c7; display:block;">COMP-02</span>
+              <strong style="font-size:11px; display:block; margin:2px 0;">Causal Dependency</strong>
+              <p style="font-size:10px; color:#64748b; margin:0;">Isolates upstream root cause via Directed Acyclic Graph (DAG).</p>
+              <span class="card-chip chip-green" style="font-size:9px; margin-top:6px; display:inline-block;">CONF: 94.2%</span>
+            </div>
+            <!-- Comp 3 -->
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px;">
+              <span style="font-size:10px; font-weight:800; color:#0284c7; display:block;">COMP-03</span>
+              <strong style="font-size:11px; display:block; margin:2px 0;">Degradation Prediction</strong>
+              <p style="font-size:10px; color:#64748b; margin:0;">Forecasts SLA threshold breach using multi-variate trend slope.</p>
+              <span class="card-chip chip-amber" style="font-size:9px; margin-top:6px; display:inline-block;">TTB: 22m</span>
+            </div>
+            <!-- Comp 4 -->
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px;">
+              <span style="font-size:10px; font-weight:800; color:#0284c7; display:block;">COMP-04</span>
+              <strong style="font-size:11px; display:block; margin:2px 0;">Risk-Aware Recovery</strong>
+              <p style="font-size:10px; color:#64748b; margin:0;">Evaluates blast radius and arms 30-sec automated rollback.</p>
+              <span class="card-chip chip-blue" style="font-size:9px; margin-top:6px; display:inline-block;">BOUNDED</span>
+            </div>
+            <!-- Comp 5 -->
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px;">
+              <span style="font-size:10px; font-weight:800; color:#0284c7; display:block;">COMP-05</span>
+              <strong style="font-size:11px; display:block; margin:2px 0;">Quality Verification</strong>
+              <p style="font-size:10px; color:#64748b; margin:0;">Empirically verifies QoS/QoE before vs after recovery.</p>
+              <span class="card-chip chip-green" style="font-size:9px; margin-top:6px; display:inline-block;">INV-06 PASS</span>
+            </div>
+          </div>
+
+          <!-- PART 2: DIFFERENTIATION STRATEGY TABLE -->
+          <h4 style="font-size:13px; font-weight:700; color:#0f172a; margin-bottom:8px;">Technical Differentiation Strategy</h4>
+          <table class="nexus-table">
+            <thead>
+              <tr>
+                <th>Operational Domain</th>
+                <th>Traditional Telecom Approach</th>
+                <th>NEXUS-NET Vision</th>
+                <th>Measured Advantage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Monitoring Scope</strong></td>
+                <td>Individual, siloed network monitoring</td>
+                <td><span class="text-blue font-semibold">Unified cross-layer intelligence</span></td>
+                <td>Full L1–L7 visibility</td>
+              </tr>
+              <tr>
+                <td><strong>Alarming Logic</strong></td>
+                <td>Independent, noisy KPI alerts</td>
+                <td><span class="text-blue font-semibold">Cross-layer event correlation</span></td>
+                <td>-85% alert noise</td>
+              </tr>
+              <tr>
+                <td><strong>Troubleshooting</strong></td>
+                <td>Manual engineer pcap comparisons</td>
+                <td><span class="text-blue font-semibold">Evidence-based causal investigation</span></td>
+                <td>MTTR reduced by 64.2%</td>
+              </tr>
+              <tr>
+                <td><strong>Issue Detection</strong></td>
+                <td>Reactive detection after customer complaints</td>
+                <td><span class="text-blue font-semibold">Predictive degradation detection</span></td>
+                <td>Breach alert at T-22 mins</td>
+              </tr>
+              <tr>
+                <td><strong>Optimization</strong></td>
+                <td>Static unverified scripts</td>
+                <td><span class="text-blue font-semibold">Context-aware, risk-bounded actions</span></td>
+                <td>Zero core blast radius</td>
+              </tr>
+              <tr>
+                <td><strong>Post-Change Checks</strong></td>
+                <td>Manual post-maintenance checks</td>
+                <td><span class="text-blue font-semibold">Automated closed-loop quality verification</span></td>
+                <td>Automated 30s verification</td>
+              </tr>
+              <tr>
+                <td><strong>Vendor Integration</strong></td>
+                <td>Vendor-specific proprietary monitoring</td>
+                <td><span class="text-blue font-semibold">Vendor-neutral standard integration</span></td>
+                <td>CAMARA & 3GPP Rel-17</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>

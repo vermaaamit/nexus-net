@@ -1,0 +1,86 @@
+<div class="panel-card">
+        <div class="panel-card-header">
+          <div>
+            <h3>3GPP 4G/5G Slicing & RAN/Core Telemetry</h3>
+            <p class="subtitle-text">Engine E03 Real-Time KPI Ingestion from Open5GS, srsRAN, and O-RAN RIC Telemetry</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span class="card-chip chip-green" style="display:flex; align-items:center; gap:4px;">
+              <span class="pulse-indicator online" style="width:6px; height:6px;"></span>
+              CONNECTED: Open5GS v2.6.4 (Core) & srsRAN (gNB)
+            </span>
+            <div class="slice-selector">
+              <button class="slice-btn active" data-slice="embb">Slice #1: eMBB (Mobile Broadband)</button>
+              <button class="slice-btn" data-slice="urllc">Slice #2: URLLC (Ultra-Reliable Low Latency)</button>
+              <button class="slice-btn" data-slice="mmtc">Slice #3: mMTC (Massive IoT Sensors)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="telecom-kpi-grid">
+          <!-- KPI 1 -->
+          <div class="kpi-box">
+            <span class="kpi-label">Radio SINR (gNB-104)</span>
+            <span class="kpi-value text-green">28.5 dB</span>
+            <span class="kpi-sub">Target &gt; 20 dB (Excellent)</span>
+            <div class="mini-bar"><div class="mini-bar-fill fill-green" style="width: 90%;"></div></div>
+          </div>
+          <!-- KPI 2 -->
+          <div class="kpi-box">
+            <span class="kpi-label">PRB Utilization (RAN)</span>
+            <span class="kpi-value text-blue">48.2%</span>
+            <span class="kpi-sub">Capacity Limit: 85%</span>
+            <div class="mini-bar"><div class="mini-bar-fill fill-blue" style="width: 48%;"></div></div>
+          </div>
+          <!-- KPI 3 -->
+          <div class="kpi-box">
+            <span class="kpi-label">UPF N3 Ingress Buffer</span>
+            <span class="kpi-value text-red">98.4%</span>
+            <span class="kpi-sub">CRITICAL BUFFER EXHAUSTION</span>
+            <div class="mini-bar"><div class="mini-bar-fill fill-red" style="width: 98%;"></div></div>
+          </div>
+          <!-- KPI 4 -->
+          <div class="kpi-box">
+            <span class="kpi-label">Packet Drop Rate (N3)</span>
+            <span class="kpi-value text-red">6.24%</span>
+            <span class="kpi-sub">SLA Threshold &lt; 0.05%</span>
+            <div class="mini-bar"><div class="mini-bar-fill fill-red" style="width: 62%;"></div></div>
+          </div>
+        </div>
+
+        <div class="kpi-chart-card">
+          <div class="chart-header">
+            <h4>Live 5G Throughput vs. Latency Multi-Axis Telemetry</h4>
+            <span class="chip-live">1-SECOND INTERVAL</span>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <!-- Simulated High-Precision Time-Series Telemetry Chart -->
+            <svg id="kpiTimeSeriesChart" width="100%" height="220" viewBox="0 0 900 220">
+              <!-- Grid lines -->
+              <line x1="50" y1="30" x2="880" y2="30" stroke="#f1f5f9" stroke-width="1"/>
+              <line x1="50" y1="80" x2="880" y2="80" stroke="#f1f5f9" stroke-width="1"/>
+              <line x1="50" y1="130" x2="880" y2="130" stroke="#f1f5f9" stroke-width="1"/>
+              <line x1="50" y1="180" x2="880" y2="180" stroke="#e2e8f0" stroke-width="1.5"/>
+
+              <!-- Axis Labels -->
+              <text x="15" y="35" fill="#94a3b8" font-size="10">100M</text>
+              <text x="15" y="85" fill="#94a3b8" font-size="10">50M</text>
+              <text x="15" y="135" fill="#94a3b8" font-size="10">10M</text>
+              <text x="15" y="185" fill="#94a3b8" font-size="10">0 Mbps</text>
+
+              <!-- Throughput Curve (Collapsing) -->
+              <path id="throughputCurve" d="M 50 40 Q 250 45, 400 50 T 550 170 T 700 175 T 880 175" fill="none" stroke="#0284c7" stroke-width="3"/>
+              <!-- Latency Curve (Spiking) -->
+              <path id="latencyCurve" d="M 50 170 Q 250 165, 400 160 T 550 40 T 700 35 T 880 35" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="4"/>
+
+              <!-- Incident Trigger Line -->
+              <line x1="500" y1="20" x2="500" y2="180" stroke="#ef4444" stroke-width="2" stroke-dasharray="3"/>
+              <text x="505" y="30" fill="#ef4444" font-size="10" font-weight="600">Incident Detected: UPF Buffer Overrun</text>
+            </svg>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-color-box bg-blue"></span> eMBB Aggregate Throughput (Mbps)</span>
+            <span class="legend-item"><span class="legend-color-box bg-red"></span> End-to-End Latency RTT (ms)</span>
+          </div>
+        </div>
+      </div>

@@ -1,0 +1,73 @@
+
+services:
+  nexus-frontend:
+    build:
+      context: ./frontend/nexus-net-control-center
+      dockerfile: Dockerfile
+    container_name: nexus-frontend
+    ports:
+      - "8085:80"
+    volumes:
+      - ./frontend/nexus-net-control-center:/usr/share/nginx/html:ro
+    depends_on:
+      - nexus-backend
+    restart: unless-stopped
+
+  nexus-backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: nexus-backend
+    ports:
+      - "8086:8085"
+    volumes:
+      - ./backend:/app/backend
+      - ./testing/test-data:/app/testing/test-data
+      - ./frontend/nexus-net-control-center/launch_gui.py:/app/server.py
+    environment:
+      - PYTHONUNBUFFERED=1
+      - REDIS_ADDR=redis:6379
+      - DATABASE_URL=postgresql://nexus:nexus123@timescale:5432/nexus_net
+    depends_on:
+      - timescale
+      - redis
+    restart: unless-stopped
+
+  nexus-gateway:
+    build:
+      context: ./backend/go-services/network-data-gateway
+      dockerfile: Dockerfile
+    container_name: nexus-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - REDIS_ADDR=redis:6379
+      - KAFKA_BROKERS=kafka:9092
+    depends_on:
+      - redis
+      - timescale
+    restart: unless-stopped
+
+  timescale:
+    image: timescale/timescaledb:latest-pg15
+    container_name: nexus-timescale
+    environment:
+      - POSTGRES_USER=nexus
+      - POSTGRES_PASSWORD=nexus123
+      - POSTGRES_DB=nexus_net
+    ports:
+      - "5433:5432"
+    volumes:
+      - timescale_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: nexus-redis
+    ports:
+      - "6380:6379"
+    restart: unless-stopped
+
+volumes:
+  timescale_data:

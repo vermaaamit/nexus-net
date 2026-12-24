@@ -1,0 +1,54 @@
+<div class="panel-card">
+        <div class="panel-card-header">
+          <div>
+            <h3>Predictive Communication Degradation (Engine E07 / INV-03)</h3>
+            <p class="subtitle-text">Multi-Variate Time-Series Trend Analysis Forecasting Threshold Breaches Prior to Customer Impact</p>
+          </div>
+          <span class="chip-live">PREDICTION HORIZON: +60 MINS</span>
+        </div>
+
+        <div class="predictive-metrics-row">
+          <div class="p-card">
+            <span class="p-title">Predicted Breach Event:</span>
+            <span class="p-val text-red">UPF Session Table Saturation</span>
+            <span class="p-sub">Target: 50,000 Concurrent Bearers</span>
+          </div>
+          <div class="p-card">
+            <span class="p-title">Estimated Time-to-Breach (TTB):</span>
+            <span class="p-val text-amber" id="predTtb">22 Minutes</span>
+            <span class="p-sub">Confidence Interval: 91.5%</span>
+          </div>
+          <div class="p-card">
+            <span class="p-title">Degradation Rate (Slope):</span>
+            <span class="p-val text-red">+4.2% / min</span>
+            <span class="p-sub">Linear Trend (R² = 0.94)</span>
+          </div>
+          <div class="p-card">
+            <span class="p-title">Preventive Action Status:</span>
+            <span class="p-val text-green">Auto-Scale Stage 1 Staged</span>
+            <span class="p-sub">Ready to deploy at T - 10m</span>
+          </div>
+        </div>
+
+        <div class="prediction-canvas-wrapper">
+          <svg width="100%" height="240" viewBox="0 0 900 240">
+            <!-- Grid Lines -->
+            <line x1="50" y1="40" x2="880" y2="40" stroke="#fee2e2" stroke-width="1.5" stroke-dasharray="4"/>
+            <text x="800" y="35" fill="#ef4444" font-size="11" font-weight="bold">CRITICAL SLA BREACH THRESHOLD</text>
+            <line x1="50" y1="120" x2="880" y2="120" stroke="#f1f5f9" stroke-width="1"/>
+            <line x1="50" y1="200" x2="880" y2="200" stroke="#e2e8f0" stroke-width="1.5"/>
+
+            <!-- Current Time Indicator -->
+            <line x1="450" y1="20" x2="450" y2="200" stroke="#0284c7" stroke-width="2"/>
+            <text x="455" y="30" fill="#0284c7" font-size="11" font-weight="600">Now (T = 0)</text>
+
+            <!-- Historical Trend -->
+            <path d="M 50 180 Q 250 175, 450 140" fill="none" stroke="#0284c7" stroke-width="3"/>
+            <!-- Predicted Curve with Confidence Cone -->
+            <path d="M 450 140 Q 600 95, 720 40" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="5"/>
+            <!-- Confidence Cone -->
+            <path d="M 450 140 L 720 20 L 720 70 Z" fill="#ef4444" fill-opacity="0.1"/>
+            <text x="730" y="45" fill="#ef4444" font-size="11" font-weight="bold">Breach at T+22m</text>
+          </svg>
+        </div>
+      </div>

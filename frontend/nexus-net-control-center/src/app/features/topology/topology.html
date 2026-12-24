@@ -1,0 +1,145 @@
+<div class="panel-card">
+        <div class="panel-card-header">
+          <div>
+            <h3>Cross-Layer End-to-End Telecom Digital Twin</h3>
+            <p class="subtitle-text">Interactive real-time graph showing 5G RAN, Transport Rings, 5G Core Network Functions (AMF/SMF/UPF), and IP Edge</p>
+          </div>
+          <div class="topology-controls">
+            <span class="chip-live">LIVE TELEMETRY ACTIVE</span>
+            <button class="btn-secondary" id="resetTopologyBtn">Reset Zoom</button>
+          </div>
+        </div>
+
+        <div class="topology-canvas-container">
+          <!-- Full SVG Telecom Topology Canvas -->
+          <svg id="telecomTopologySvg" width="100%" height="480" viewBox="0 0 1000 480">
+            <defs>
+              <linearGradient id="gradNominal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#0369a1"/>
+              </linearGradient>
+              <linearGradient id="gradAlert" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ef4444"/>
+                <stop offset="100%" stop-color="#b91c1c"/>
+              </linearGradient>
+              <filter id="glowAlert" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#ef4444" flood-opacity="0.6"/>
+              </filter>
+            </defs>
+
+            <!-- Topology Connection Lines -->
+            <!-- UE -> gNodeB -->
+            <line x1="100" y1="240" x2="220" y2="160" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4"/>
+            <line x1="100" y1="240" x2="220" y2="320" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4"/>
+            <!-- gNodeB -> Fronthaul/Transport Switch -->
+            <line x1="220" y1="160" x2="380" y2="240" stroke="#0284c7" stroke-width="3"/>
+            <line x1="220" y1="320" x2="380" y2="240" stroke="#0284c7" stroke-width="3"/>
+            <!-- Transport Switch -> 5G Core AMF/SMF -->
+            <line x1="380" y1="240" x2="540" y2="140" stroke="#0284c7" stroke-width="2.5"/>
+            <!-- Transport Switch -> UPF (CRITICAL LINK) -->
+            <line id="link-upf" x1="380" y1="240" x2="540" y2="340" stroke="#ef4444" stroke-width="4.5" stroke-dasharray="6" class="pulsing-line"/>
+            <!-- Core AMF/SMF -> UPF PFCP Signaling (N4) -->
+            <line x1="540" y1="140" x2="540" y2="340" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3"/>
+            <!-- UPF -> Edge CDN / DNS Gateway -->
+            <line x1="540" y1="340" x2="720" y2="240" stroke="#ef4444" stroke-width="3.5"/>
+            <!-- Edge CDN -> External Internet / Cloud -->
+            <line x1="720" y1="240" x2="880" y2="240" stroke="#0284c7" stroke-width="3"/>
+
+            <!-- Link Labels -->
+            <text x="140" y="190" fill="#64748b" font-size="11" font-family="Inter">5G NR Uu</text>
+            <text x="290" y="190" fill="#64748b" font-size="11" font-family="Inter">N2/N3 Optical</text>
+            <text x="440" y="310" fill="#ef4444" font-size="12" font-weight="600" font-family="Inter">GTP-U Microburst (Drops 6.2%)</text>
+            <text x="555" y="240" fill="#64748b" font-size="11" font-family="Inter">PFCP N4</text>
+            <text x="630" y="275" fill="#64748b" font-size="11" font-family="Inter">N6 Interface</text>
+
+            <!-- NODES -->
+            <!-- 1. 5G UE Subscribers -->
+            <g class="topo-node" transform="translate(100, 240)">
+              <circle r="28" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/>
+              <text y="5" text-anchor="middle" fill="#0369a1" font-weight="bold" font-size="11">5G UEs</text>
+              <text y="42" text-anchor="middle" fill="#475569" font-size="11">2,450 Sessions</text>
+            </g>
+
+            <!-- 2. gNodeB-101 (Healthy) -->
+            <g class="topo-node" transform="translate(220, 160)">
+              <rect x="-35" y="-22" width="70" height="44" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+              <text y="0" text-anchor="middle" fill="#0369a1" font-weight="bold" font-size="11">gNB-101</text>
+              <text y="14" text-anchor="middle" fill="#16a34a" font-size="10">SINR 31dB</text>
+              <text y="35" text-anchor="middle" fill="#475569" font-size="10">Cell Alpha</text>
+            </g>
+
+            <!-- 3. gNodeB-104 (Degraded Flow Source) -->
+            <g class="topo-node" transform="translate(220, 320)">
+              <rect x="-35" y="-22" width="70" height="44" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+              <text y="0" text-anchor="middle" fill="#0369a1" font-weight="bold" font-size="11">gNB-104</text>
+              <text y="14" text-anchor="middle" fill="#16a34a" font-size="10">SINR 28.5dB</text>
+              <text y="35" text-anchor="middle" fill="#475569" font-size="10">Cell Beta</text>
+            </g>
+
+            <!-- 4. Transport Aggregation Ring -->
+            <g class="topo-node" transform="translate(380, 240)">
+              <polygon points="0,-30 35,0 0,30 -35,0" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/>
+              <text y="4" text-anchor="middle" fill="#0369a1" font-weight="bold" font-size="10">AGG-ROUTER</text>
+              <text y="45" text-anchor="middle" fill="#475569" font-size="10">Cisco ASR-9K</text>
+            </g>
+
+            <!-- 5. 5G Core Control Plane (AMF/SMF) -->
+            <g class="topo-node" transform="translate(540, 140)">
+              <rect x="-45" y="-25" width="90" height="50" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+              <text y="-3" text-anchor="middle" fill="#15803d" font-weight="bold" font-size="11">AMF / SMF</text>
+              <text y="13" text-anchor="middle" fill="#16a34a" font-size="10">Control Plane OK</text>
+              <text y="38" text-anchor="middle" fill="#475569" font-size="10">Open5GS Lab</text>
+            </g>
+
+            <!-- 6. UPF-EDGE-01 (THE ROOT CAUSE NODE) -->
+            <g class="topo-node alert-node" transform="translate(540, 340)" filter="url(#glowAlert)">
+              <rect x="-55" y="-30" width="110" height="60" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="3"/>
+              <text y="-8" text-anchor="middle" fill="#b91c1c" font-weight="bold" font-size="12">UPF-EDGE-01</text>
+              <text y="10" text-anchor="middle" fill="#ef4444" font-weight="bold" font-size="10">N3 Buffer 98.4%</text>
+              <text y="48" text-anchor="middle" fill="#ef4444" font-weight="600" font-size="11">ROOT CAUSE (94.2%)</text>
+            </g>
+
+            <!-- 7. Edge DNS / Service Cache -->
+            <g class="topo-node" transform="translate(720, 240)">
+              <rect x="-40" y="-25" width="80" height="50" rx="8" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/>
+              <text y="-3" text-anchor="middle" fill="#0369a1" font-weight="bold" font-size="11">Edge N6</text>
+              <text y="13" text-anchor="middle" fill="#64748b" font-size="10">DNS / Cache</text>
+              <text y="38" text-anchor="middle" fill="#475569" font-size="10">RTT 1.8ms</text>
+            </g>
+
+            <!-- 8. IP Internet & Public Cloud -->
+            <g class="topo-node" transform="translate(880, 240)">
+              <circle r="32" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+              <text y="4" text-anchor="middle" fill="#0369a1" font-weight="bold" font-size="11">INTERNET</text>
+              <text y="46" text-anchor="middle" fill="#475569" font-size="10">AWS & Akamai CDN</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Node Inspection Drawer -->
+        <div class="node-details-drawer">
+          <div class="drawer-header">
+            <h4>Selected Entity: <span class="mono text-red">UPF-EDGE-01 (User Plane Function)</span></h4>
+            <span class="chip-red">CRITICAL RESOURCE PRESSURE</span>
+          </div>
+          <div class="drawer-grid">
+            <div class="drawer-cell">
+              <span class="d-label">Vendor / Software:</span>
+              <span class="d-val">Open5GS UPF v2.6.4 / eBPF Bypass</span>
+            </div>
+            <div class="drawer-cell">
+              <span class="d-label">N3 Interface Ingress:</span>
+              <span class="d-val text-red">1.94 Gbps (GTP-U Burst)</span>
+            </div>
+            <div class="drawer-cell">
+              <span class="d-label">Packet Ring Drops:</span>
+              <span class="d-val text-red">62,400 pkts/s (6.2%)</span>
+            </div>
+            <div class="drawer-cell">
+              <span class="d-label">Assigned Active Sessions:</span>
+              <span class="d-val">1,820 Bearers (eMBB Slice)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>

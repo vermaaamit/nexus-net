@@ -1,0 +1,79 @@
+<div class="catalog-feature-container">
+  <div class="panel-card">
+    <div class="panel-card-header">
+      <div>
+        <h3 id="catalogHeaderTitle">NEXUS-NET Platform Catalog</h3>
+        <p class="subtitle-text">Browse and inspect platform engines, commercial products, and carrier protocol decoders</p>
+      </div>
+      <div class="catalog-filter-bar">
+        <button class="catalog-filter-btn active" data-filter="all" onclick="filterCatalog('all')">All Items (25)</button>
+        <button class="catalog-filter-btn" data-filter="engines" onclick="filterCatalog('engines')">12 Core Engines (E01-E12)</button>
+        <button class="catalog-filter-btn" data-filter="commercial" onclick="filterCatalog('commercial')">Commercial Products (6)</button>
+        <button class="catalog-filter-btn" data-filter="protocols" onclick="filterCatalog('protocols')">Protocol Decoders (7)</button>
+      </div>
+    </div>
+
+    <!-- Split view: Catalog Card Grid on Left, Selected Item Detail on Right -->
+    <div class="catalog-split-layout">
+      <!-- Grid -->
+      <div class="catalog-grid" id="catalogCardGrid">
+        <!-- Dynamically populated via catalog.js -->
+      </div>
+
+      <!-- Detail Drawer -->
+      <div class="catalog-detail-pane" id="catalogDetailPane">
+        <div class="detail-placeholder" id="detailPlaceholder">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <h4>Select a Catalog Item</h4>
+          <p>Click on any engine, commercial product, or protocol to inspect its architecture, parameters, and telemetry.</p>
+        </div>
+
+        <div class="detail-active-card" id="detailActiveCard" style="display:none;">
+          <div class="detail-header">
+            <span class="detail-badge" id="detBadge">E01</span>
+            <div>
+              <h4 id="detTitle">Network Data Gateway</h4>
+              <span class="detail-sub" id="detSub">Release 1.0 Foundation</span>
+            </div>
+            <span class="card-chip chip-green" id="detStatus">OPERATIONAL</span>
+          </div>
+
+          <div class="detail-section">
+            <label>DESCRIPTION & RESPONSIBILITY</label>
+            <p id="detDesc">Line-rate packet capture, DPDK ring buffers, Kafka streaming.</p>
+          </div>
+
+          <div class="detail-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">TECH STACK</span>
+              <span class="meta-val mono" id="detStack">Golang 1.22</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">TARGET RELEASE</span>
+              <span class="meta-val" id="detRelease">Release 1.0</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">CURRENT THROUGHPUT</span>
+              <span class="meta-val" id="detThroughput">2.4 Gbps</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">ARCHITECTURE</span>
+              <span class="meta-val" id="detArch">Clean / Hexagonal</span>
+            </div>
+          </div>
+
+          <div class="detail-section" id="detPatentsBox">
+            <label>ASSOCIATED PATENTS / INVENTIONS</label>
+            <div id="detPatentsList" class="det-chips-list">
+              <span class="patent-pill">INV-01: Cross-Layer Fingerprinting</span>
+            </div>
+          </div>
+
+          <div class="detail-footer-actions">
+            <button class="btn-primary" id="btnLaunchModuleView" onclick="navigateFromCatalog()">Inspect Live Telemetry Console →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

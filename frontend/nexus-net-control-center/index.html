@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS-NET | Cross-Layer Autonomous Telecom Intelligence Platform</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="nexus-app">
+
+  <!-- ========================================================== -->
+  <!-- 1. LIGHT ENTERPRISE HEADER (Executive & Operational Bar)    -->
+  <!-- ========================================================== -->
+  <header class="nexus-light-header">
+    <div class="header-left">
+      <div class="brand-container" onclick="openModal('productDefinitionModal')" style="cursor:pointer;" title="Click to view Official Product Definition & Mission (Part 1)">
+        <div class="brand-logo-mark">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="7" fill="#0284c7"/>
+            <path d="M7 16L13 10L19 16L25 10" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 22L13 16L19 22L25 16" stroke="#bae6fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="19" cy="16" r="2.5" fill="#38bdf8"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">NEXUS-NET <span class="brand-badge" style="background:#e0f2fe; color:#0369a1;">MASTER PLAN v1.0</span></div>
+          <div class="brand-subtitle">Cross-Layer Autonomous Telecom Intelligence</div>
+        </div>
+      </div>
+
+      <div class="header-divider"></div>
+
+      <!-- Live Backend API Status Pill -->
+      <span class="card-chip chip-green" id="apiLivePill" style="display:flex; align-items:center; gap:5px;">
+        <span class="pulse-indicator online" style="width:7px; height:7px;"></span>
+        BACKEND LIVE: CONNECTED
+      </span>
+
+      <!-- Live Environment / Site Selector -->
+      <div class="site-selector-pill">
+        <span class="pulse-indicator online"></span>
+        <span class="site-label">SITE:</span>
+        <select id="siteSelector" class="header-select">
+          <option value="apac-mum-5g">APAC-MUMBAI-5G-LAB (Stand-Alone Core)</option>
+          <option value="eu-fra-edge">EU-FRANKFURT-EDGE-01 (O-RAN RIC)</option>
+          <option value="us-ash-dc">US-ASHBURN-TRANS-04 (IP Core & UPF)</option>
+        </select>
+      </div>
+
+      <!-- Production Network Domain Selector -->
+      <div class="network-domain-pill">
+        <span class="domain-tag">NETWORK DOMAIN:</span>
+        <select id="domainSelector" class="header-domain-select">
+          <option value="ALL">All Network Layers (L1 - L7 E2E)</option>
+          <option value="5G_CORE">5G SA Core & UPF Interfaces (N2/N3/N4/N6)</option>
+          <option value="RAN_RADIO">O-RAN & 5G NR Radio Access (gNodeB)</option>
+          <option value="TRANSPORT">IP Transport Ring & Optical Backhaul</option>
+          <option value="SLICING">Network Slicing (eMBB / URLLC / mMTC)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <!-- Search -->
+      <div class="header-search-bar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="globalSearch" placeholder="Search IMSI, IP, gNodeB, FQDN or Alert (⌘K)...">
+      </div>
+
+      <!-- Time Range -->
+      <div class="time-range-group">
+        <button class="time-btn" data-range="15m">15m</button>
+        <button class="time-btn active" data-range="1h">1h</button>
+        <button class="time-btn" data-range="24h">24h</button>
+        <button class="time-btn live-btn active"><span class="live-dot"></span> LIVE</button>
+      </div>
+
+      <!-- Master Plan (Parts 1-5) Button -->
+      <button class="btn-action-primary" id="btnMasterPlan" onclick="openMasterPlanModal('part3')" style="background:#0284c7; border: 1px solid #0369a1; color:#fff;" title="Official Product Master Plan (Parts 1-5)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Master Plan (Parts 1-5)
+      </button>
+
+      <!-- AI Telecom Assistant Button -->
+      <button class="btn-action-primary" id="btnOpenAssistant" onclick="openModal('assistantModal')" style="background:#0f172a; border: 1px solid #334155;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        AI Assistant (E12)
+      </button>
+
+      <!-- Alerts Notification Bell -->
+      <div class="header-action-btn" title="Critical Active Alarms" id="alertBellBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="badge-count" id="activeAlarmCount">3</span>
+      </div>
+
+      <!-- Operator Profile -->
+      <div class="operator-profile-chip">
+        <div class="avatar">AV</div>
+        <div class="profile-info">
+          <span class="operator-name">Amit Verma</span>
+          <span class="operator-role">Lead NetOps • Tier-3</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================== -->
+  <!-- 2. SUB-HEADER NAVIGATION (Modular Components Routing)       -->
+  <!-- ========================================================== -->
+  <nav class="nexus-subnav">
+    <div class="subnav-tabs">
+      <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Executive Overview
+      </button>
+
+      <button class="tab-btn" data-tab="topology" onclick="switchTab('topology')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Cross-Layer Topology & Digital Twin
+      </button>
+
+      <button class="tab-btn highlight-tab" data-tab="causal" onclick="switchTab('causal')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        CCCI Causal Root Cause Engine <span class="tab-badge">HERO</span>
+      </button>
+
+      <button class="tab-btn" data-tab="protocol" onclick="switchTab('protocol')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        Protocol Doctor (PCAP Flows)
+      </button>
+
+      <button class="tab-btn" data-tab="telecom" onclick="switchTab('telecom')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V4"/></svg>
+        5G KPIs & Slicing Assurance
+      </button>
+
+      <button class="tab-btn" data-tab="remediation" onclick="switchTab('remediation')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        Governed Remediation & Verification
+      </button>
+
+      <button class="tab-btn" data-tab="predictive" onclick="switchTab('predictive')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+        Predictive SLA
+      </button>
+
+      <button class="tab-btn" data-tab="audit" onclick="switchTab('audit')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Audit & Governance
+      </button>
+    </div>
+
+    <div class="subnav-telemetry-status">
+      <div class="metric-pill">
+        <span class="metric-name">ACTIVE VIEW:</span>
+        <span class="metric-val text-blue" id="currentViewLabel">Executive Overview</span>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-name">INGESTION:</span>
+        <span class="metric-val" id="ingestRate">48,210 pkts/s</span>
+      </div>
+      <button class="btn-action-primary" id="btnRunSimulation" onclick="openModal('simModal')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Simulate Remediation
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================== -->
+  <!-- 3. MODULAR COMPONENT VIEWPORT                               -->
+  <!-- ========================================================== -->
+  <main class="nexus-viewport" id="view-container">
+    <div style="display:flex; justify-content:center; align-items:center; min-height:400px; color:#64748b;">
+      <div style="text-align:center;">
+        <div class="pulse-indicator online" style="margin:0 auto 12px; width:14px; height:14px;"></div>
+        <div style="font-size:13px; font-weight:600; color:#0f172a;">Loading NEXUS-NET Modular Component...</div>
+        <div style="font-size:11px; color:#64748b; margin-top:4px;">Connecting to Live Microservice API Gateway</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================== -->
+  <!-- 4. MODALS & POPUPS                                         -->
+  <!-- ========================================================== -->
+
+  <!-- Action Simulation Modal -->
+  <div class="modal-backdrop" id="simModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Autonomous Remediation Simulation & What-If Analysis</h3>
+        <button class="modal-close" onclick="closeModal('simModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Simulating candidate action <strong>ACT-7712</strong> on Digital Twin:</p>
+        <div class="sim-steps-list">
+          <div class="sim-step-row done">
+            <span class="sim-step-icon">✓</span>
+            <span>Validating 3GPP N4 / PFCP session migration path to UPF-EDGE-02</span>
+          </div>
+          <div class="sim-step-row done">
+            <span class="sim-step-icon">✓</span>
+            <span>Calculating blast radius: 0 adjacent slices affected</span>
+          </div>
+          <div class="sim-step-row done">
+            <span class="sim-step-icon">✓</span>
+            <span>Simulating queue depth: N3 buffer occupancy drops from 98.4% to 14.1%</span>
+          </div>
+          <div class="sim-step-row done">
+            <span class="sim-step-icon">✓</span>
+            <span>Predicting customer TCP retransmissions: Drops from 8.42% to 0.78%</span>
+          </div>
+        </div>
+        <div class="sim-verdict-box">
+          <strong>SIMULATION RESULT: SAFE TO EXECUTE (Confidence: 97.4%)</strong>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('simModal')">Close</button>
+        <button class="btn-primary" onclick="executeRemediationDirect()">Proceed to Execute Action</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PCAP Ingestion & Trace Analysis Modal -->
+  <div class="modal-backdrop" id="pcapModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>PCAP Ingestion & Protocol Doctor Analysis (E02)</h3>
+        <button class="modal-close" onclick="closeModal('pcapModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:12px; color:#475569; margin-bottom:12px;">
+          Ingest authorized network packet capture (PCAP / PCAPNG) to extract 5-tuple metadata, TCP sequence numbers, GTP-U TEID tunnels, and DNS/SIP metrics.
+        </p>
+        <div style="border: 2px dashed #cbd5e1; border-radius: 6px; padding: 20px; text-align: center; background: #f8fafc; margin-bottom: 14px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" style="margin-bottom:8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div style="font-size: 13px; font-weight: 600; color: #0f172a;">Ingest Real Network Packet Capture</div>
+          <div style="font-size: 11px; color: #64748b; margin: 4px 0 12px 0;">Supports standard Wireshark/tcpdump .pcap and .pcapng files</div>
+          <input type="file" id="realPcapFileInput" accept=".pcap,.pcapng,.cap,.json" style="display:none;" onchange="uploadPcapFile(this.files[0])">
+          <button class="btn-primary" onclick="document.getElementById('realPcapFileInput').click()">Browse Local PCAP File</button>
+        </div>
+        <div class="sim-steps-list">
+          <div class="sim-step-row done">
+            <span class="sim-step-icon">✓</span>
+            <span>Parsing Layer 3/4 Header Metadata (Zero Payload Decryption)</span>
+          </div>
+          <div class="sim-step-row done">
+            <span class="sim-step-icon">✓</span>
+            <span>GTP-U Tunnel De-encapsulation: TEID <code>0x0000a41f</code> identified</span>
+          </div>
+          <div class="sim-step-row done">
+            <span class="sim-step-icon">✓</span>
+            <span>TCP Analyzer: 8.42% Retransmission & Triple Dup ACK sequence confirmed</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('pcapModal')">Cancel</button>
+        <button class="btn-primary" onclick="ingestPcapSample()">Run Full PCAP Analysis</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Telecom Assistant Modal (Engine E12) -->
+  <div class="modal-backdrop" id="assistantModal">
+    <div class="modal-card" style="width: 580px;">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <h3>AI Telecom Assistant (Engine E12)</h3>
+        </div>
+        <button class="modal-close" onclick="closeModal('assistantModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:11px; color:#64748b; margin-bottom:12px;">
+          3GPP Rel-17 Telecom Domain Model • Grounded in Empirical Protocol & Core Telemetry
+        </p>
+
+        <!-- Pre-set Quick Questions -->
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
+          <button class="btn-secondary" style="font-size:11px;" onclick="askAssistant('Why is TCP retransmissions high on gNB-104?')">Why is TCP retransmissions high?</button>
+          <button class="btn-secondary" style="font-size:11px;" onclick="askAssistant('What is the blast radius of ACT-7712?')">What is the blast radius of ACT-7712?</button>
+          <button class="btn-secondary" style="font-size:11px;" onclick="askAssistant('Explain refuting evidence for RF shadowing')">Explain refuting evidence for RF shadowing</button>
+        </div>
+
+        <!-- Chat Output Box -->
+        <div id="assistantChatBox" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:12px; font-size:12px; line-height:1.5; color:#1e293b; min-height:140px; max-height:220px; overflow-y:auto; margin-bottom:12px;">
+          <div style="color:#64748b; font-style:italic;">Click a quick question above or enter an inquiry below to inspect live telemetry...</div>
+        </div>
+
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="assistantInput" class="input-search" style="flex:1;" placeholder="Ask an engineering question..." onkeypress="if(event.key==='Enter') sendAssistantQuery()">
+          <button class="btn-primary" onclick="sendAssistantQuery()">Send</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('assistantModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT MASTER PLAN INTERACTIVE CENTER (PARTS 1 - 5) -->
+  <div class="modal-backdrop" id="productDefinitionModal">
+    <div class="modal-card" style="width: 860px; max-height: 88vh; overflow-y: auto;">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="background:#0284c7; width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:12px;">NN</div>
+          <div>
+            <h3 style="margin:0;">NEXUS-NET — Product Master Plan v1.0</h3>
+            <span style="font-size:11px; color:#64748b;">Cross-Layer Autonomous Communication Intelligence Platform</span>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeModal('productDefinitionModal')">&times;</button>
+      </div>
+
+      <!-- Master Plan Sub-Tabs Navigation Bar -->
+      <div style="display:flex; gap:6px; border-bottom:1px solid #e2e8f0; margin-bottom:14px; padding-bottom:8px; overflow-x:auto;">
+        <button class="mp-tab-btn active" id="btnMpPart1" onclick="switchMasterPlanTab('part1')" style="padding:6px 12px; font-size:11px; font-weight:600; border-radius:4px; border:1px solid #0284c7; background:#0284c7; color:#fff; cursor:pointer;">Part 1: Definition</button>
+        <button class="mp-tab-btn" id="btnMpPart2" onclick="switchMasterPlanTab('part2')" style="padding:6px 12px; font-size:11px; font-weight:600; border-radius:4px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; cursor:pointer;">Part 2: Innovation (CCCI)</button>
+        <button class="mp-tab-btn" id="btnMpPart3" onclick="switchMasterPlanTab('part3')" style="padding:6px 12px; font-size:11px; font-weight:600; border-radius:4px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; cursor:pointer;">Part 3: 12 Engines (E01-E12)</button>
+        <button class="mp-tab-btn" id="btnMpPart4" onclick="switchMasterPlanTab('part4')" style="padding:6px 12px; font-size:11px; font-weight:600; border-radius:4px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; cursor:pointer;">Part 4: Protocol Coverage</button>
+        <button class="mp-tab-btn" id="btnMpPart5" onclick="switchMasterPlanTab('part5')" style="padding:6px 12px; font-size:11px; font-weight:600; border-radius:4px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; cursor:pointer;">Part 5: Commercial & Roadmap</button>
+      </div>
+
+      <div class="modal-body" style="font-size:12px; line-height:1.5;">
+
+        <!-- ============================================================== -->
+        <!-- TAB 1: PRODUCT DEFINITION & MISSION -->
+        <!-- ============================================================== -->
+        <div id="mpTabContentPart1" class="mp-tab-pane">
+          <h4 style="color:#0f172a; margin-bottom:8px; font-size:13px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">1. Official Product Identity</h4>
+          <table class="nexus-table" style="margin-bottom:16px;">
+            <thead>
+              <tr><th>Attribute</th><th>Official Decision</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Product Name</strong></td><td><strong>NEXUS-NET</strong></td></tr>
+              <tr><td><strong>Product Category</strong></td><td>Telecom Network Intelligence Platform</td></tr>
+              <tr><td><strong>Product Vision</strong></td><td>Cross-Layer Autonomous Communication Intelligence</td></tr>
+              <tr><td><strong>Product Model</strong></td><td>Enterprise B2B Software</td></tr>
+              <tr><td><strong>Architecture</strong></td><td>Modular, cloud-native, vendor-neutral</td></tr>
+              <tr><td><strong>Initial Scope</strong></td><td>4G, 5G and TCP/IP networks</td></tr>
+              <tr><td><strong>Future Scope</strong></td><td>5G Advanced, 6G, NTN, Wi-Fi and satellite</td></tr>
+              <tr><td><strong>Frontend</strong></td><td>Angular + TypeScript</td></tr>
+              <tr><td><strong>Backend</strong></td><td>Golang + Python</td></tr>
+              <tr><td><strong>Deployment</strong></td><td>On-premises, private cloud and hybrid cloud</td></tr>
+              <tr><td><strong>Development Strategy</strong></td><td>Open-source foundation + proprietary innovation</td></tr>
+              <tr><td><strong>Commercial Strategy</strong></td><td>Enterprise licensing, subscriptions and integration</td></tr>
+            </tbody>
+          </table>
+
+          <h4 style="color:#0f172a; margin-bottom:8px; font-size:13px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">2. Product Mission (8 Core Objectives)</h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px;">
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:8px 10px; border-radius:4px;"><strong>1. Understand:</strong> Communication behaviour across all layers</div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:8px 10px; border-radius:4px;"><strong>2. Identify:</strong> Network problems before customer impact</div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:8px 10px; border-radius:4px;"><strong>3. Investigate:</strong> True root causes of poor voice/data quality</div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:8px 10px; border-radius:4px;"><strong>4. Correlate:</strong> Cross-layer protocols and telecom events</div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:8px 10px; border-radius:4px;"><strong>5. Predict:</strong> Network degradation before SLA threshold breach</div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:8px 10px; border-radius:4px;"><strong>6. Simulate:</strong> Controlled network corrections via Digital Twin</div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:8px 10px; border-radius:4px;"><strong>7. Recommend:</strong> Safe, risk-bounded corrective actions</div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:8px 10px; border-radius:4px;"><strong>8. Verify:</strong> Actual measurable improvement after correction</div>
+          </div>
+
+          <h4 style="color:#0f172a; margin-bottom:8px; font-size:13px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">3. Strategic Product Positioning</h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+            <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:10px;">
+              <div style="font-weight:700; color:#b91c1c; margin-bottom:6px;">❌ WHAT WE ARE NOT BUILDING:</div>
+              <ul style="padding-left:16px; color:#7f1d1d; margin:0; font-size:11px;">
+                <li>Not another KPI dashboard</li>
+                <li>Not another network monitoring tool</li>
+                <li>Not another generic AI chatbot</li>
+                <li>Not another isolated packet analyzer</li>
+                <li>Not another basic Non-RT RIC application</li>
+              </ul>
+            </div>
+            <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:6px; padding:10px;">
+              <div style="font-weight:700; color:#15803d; margin-bottom:6px;">✔ WHAT WE ARE BUILDING:</div>
+              <p style="color:#166534; margin:0; font-size:11px;">
+                A unified platform connecting all cross-layer evidence:
+                <br><br>
+                <strong>Vendor-Neutral Cross-Layer Autonomous Telecom Intelligence Platform.</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 2: PART 2 INNOVATION & CCCI PROPRIETARY TECH -->
+        <!-- ============================================================== -->
+        <div id="mpTabContentPart2" class="mp-tab-pane" style="display:none;">
+          <h4 style="color:#0f172a; margin-bottom:8px; font-size:13px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">Core Invention: Cross-Layer Causal Communication Intelligence (CCCI)</h4>
+          <p style="color:#475569; font-size:11px; margin-bottom:12px;">
+            Connects network symptoms with underlying causes across protocols and telecom domains (e.g. 5G slow internet with normal RSRP isolated to UPF N3 buffer saturation).
+          </p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px;">
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:10px; border-radius:4px;">
+              <strong style="color:#0369a1;">COMP-01: Cross-Layer Fingerprint Engine</strong>
+              <div style="font-size:11px; color:#64748b; margin-top:4px;">Establish cryptographic multi-layer fingerprint relationships between communication failures across L1–L7.</div>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:10px; border-radius:4px;">
+              <strong style="color:#0369a1;">COMP-02: Causal Dependency Engine</strong>
+              <div style="font-size:11px; color:#64748b; margin-top:4px;">Identify probable failure origins using Directed Acyclic Graph (DAG) structural causal modeling and Bayesian inference.</div>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:10px; border-radius:4px;">
+              <strong style="color:#0369a1;">COMP-03: Degradation Prediction Engine</strong>
+              <div style="font-size:11px; color:#64748b; margin-top:4px;">Predict developing network degradation and SLA time-to-breach before subscriber quality degrades.</div>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:10px; border-radius:4px;">
+              <strong style="color:#0369a1;">COMP-04: Risk-Aware Recovery Engine</strong>
+              <div style="font-size:11px; color:#64748b; margin-top:4px;">Evaluate corrective actions before execution with blast-radius containment and automated rollback watchdog.</div>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:10px; border-radius:4px; grid-column:span 2;">
+              <strong style="color:#0369a1;">COMP-05: Quality Verification Engine</strong>
+              <div style="font-size:11px; color:#64748b; margin-top:4px;">Measure whether corrective actions demonstrably improve communication quality with empirical before-and-after verification.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 3: PART 3 TWELVE CORE ENGINES (E01 - E12) -->
+        <!-- ============================================================== -->
+        <div id="mpTabContentPart3" class="mp-tab-pane" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h4 style="color:#0f172a; margin:0; font-size:13px;">Twelve Core Engines Inventory & Phased Releases</h4>
+            <span class="card-chip chip-blue" style="font-size:10px;">Release 1.0 (6) | Release 1.5 (3) | Release 2.0 (3)</span>
+          </div>
+          <table class="nexus-table" style="margin-bottom:12px;">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Engine Name</th>
+                <th>Release</th>
+                <th>Stack</th>
+                <th>Core Purpose & Responsibilities</th>
+                <th>Live Status</th>
+              </tr>
+            </thead>
+            <tbody id="mpModalEnginesTableBody">
+              <!-- Dynamically populated via loadMasterPlanModules() -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 4: PART 4 PROTOCOL COVERAGE & 7 OSI LAYERS -->
+        <!-- ============================================================== -->
+        <div id="mpTabContentPart4" class="mp-tab-pane" style="display:none;">
+          <h4 style="color:#0f172a; margin-bottom:8px; font-size:13px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">Seven OSI Layers & 3GPP Cellular Protocol Correlation</h4>
+          <table class="nexus-table" style="margin-bottom:16px;">
+            <thead>
+              <tr>
+                <th>OSI Layer</th>
+                <th>Technologies & Protocols</th>
+                <th>Carrier Inspection Capabilities</th>
+              </tr>
+            </thead>
+            <tbody id="mpModalProtocolsTableBody">
+              <!-- Dynamically populated via loadMasterPlanProtocols() -->
+            </tbody>
+          </table>
+
+          <h4 style="color:#0f172a; margin-bottom:8px; font-size:13px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">Three-Phase Protocol Rollout Roadmap</h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:10px; border-radius:6px;">
+              <strong style="color:#0369a1; font-size:11px;">Phase A — Initial Protocols</strong>
+              <div style="font-size:11px; color:#475569; margin-top:4px;">TCP, UDP, IPv4, IPv6, DNS, HTTP, HTTPS, TLS, ICMP</div>
+              <span class="card-chip chip-green" style="font-size:9px; margin-top:6px; display:inline-block;">ACTIVE (PROD)</span>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:10px; border-radius:6px;">
+              <strong style="color:#0369a1; font-size:11px;">Phase B — Advanced Protocols</strong>
+              <div style="font-size:11px; color:#475569; margin-top:4px;">QUIC, HTTP/2, HTTP/3, SIP, RTP, RTCP, SRTP, WebSocket</div>
+              <span class="card-chip chip-green" style="font-size:9px; margin-top:6px; display:inline-block;">ACTIVE (PROD)</span>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:10px; border-radius:6px;">
+              <strong style="color:#0369a1; font-size:11px;">Phase C — Telecom-Specific</strong>
+              <div style="font-size:11px; color:#475569; margin-top:4px;">GTP-U, GTP-C, PFCP, NGAP, NAS, SCTP, Diameter, RRC, F1AP, XnAP</div>
+              <span class="card-chip chip-green" style="font-size:9px; margin-top:6px; display:inline-block;">ACTIVE (PROD)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- TAB 5: PART 5 COMMERCIAL MODULES & FUTURE ROADMAP -->
+        <!-- ============================================================== -->
+        <div id="mpTabContentPart5" class="mp-tab-pane" style="display:none;">
+          <h4 style="color:#0f172a; margin-bottom:8px; font-size:13px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">Commercial Product Modules (Enterprise Packaging)</h4>
+          <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:10px; margin-bottom:16px;" id="mpCommercialGrid">
+            <!-- Dynamically populated via loadMasterPlanCommercial() -->
+          </div>
+
+          <h4 style="color:#0f172a; margin-bottom:8px; font-size:13px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">Future Capabilities Roadmap (5G-Advanced & 6G)</h4>
+          <table class="nexus-table">
+            <thead>
+              <tr>
+                <th>Technology / Capability</th>
+                <th>Target Release</th>
+                <th>Real-World Carrier Application</th>
+              </tr>
+            </thead>
+            <tbody id="mpFutureRoadmapBody">
+              <!-- Dynamically populated via loadMasterPlanCommercial() -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" onclick="closeModal('productDefinitionModal')">Acknowledge Master Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast-notification" id="toastNotification">
+    <span class="toast-icon">ℹ</span>
+    <span class="toast-message" id="toastMsg">Action executed successfully.</span>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="app.js"></script>
+  <script src="src/app/core/router.js"></script>
+</body>
+</html>

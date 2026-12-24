@@ -1,0 +1,900 @@
+NEXUS-NET MASTER PRODUCT, ARCHITECTURE AND ENGINEERING PLAN Version: 1.0
+Status: Proposed product blueprint Date: 21 November 2026
+
+====================================================================== 1.
+EXECUTIVE SUMMARY
+======================================================================
+
+NEXUS-NET is a proposed vendor-neutral Cross-Layer Autonomous Telecom
+Intelligence Platform.
+
+Tagline: Making Every Communication Intelligent.
+
+The platform aims to help telecom operators and private-network teams
+understand, monitor, investigate, predict and improve communication
+quality across network and protocol layers. It is intended to complement
+existing standards and vendor systems, not replace 3GPP, O-RAN, ETSI or
+IETF standards.
+
+Primary objectives: - Collect authorized network, protocol and
+application telemetry. - Normalize data from multiple vendors and
+systems. - Detect protocol and telecom service degradation. - Correlate
+symptoms across OSI/TCP-IP and telecom domains. - Identify probable root
+causes with supporting evidence. - Predict degradation where sufficient
+data exists. - Simulate possible remediation actions. - Recommend
+controlled actions for operator approval. - Verify whether an approved
+action improved service quality. - Maintain an auditable record of
+incidents, evidence and decisions.
+
+Deployment models: on-premises, private cloud and hybrid cloud. Initial
+focus: IP networking, common application protocols, selected 4G/5G lab
+telemetry, O-RAN integration experiments, cross-layer incident
+correlation, and voice/data quality analytics.
+
+This is a proposed product plan, not a completed platform. Capabilities,
+integrations and performance targets must be validated through
+implementation and testing.
+
+======================================================================
+2. PRODUCT VISION AND CUSTOMER PROBLEM
+======================================================================
+
+Telecom environments use separate systems for RAN, core, transport, IP,
+cloud, application, security and customer-experience monitoring. A
+subscriber symptom can cross several domains. Slow mobile data, for
+example, may involve radio conditions, transport congestion, UPF load,
+DNS delay, TCP retransmissions or application latency.
+
+NEXUS-NET connects evidence from these domains and helps engineers move
+from symptom detection to evidence-backed investigation.
+
+Target users: - Mobile network operators. - Fixed broadband and internet
+service providers. - Private 4G/5G network operators. - Telecom
+equipment and software vendors. - Data-centre and edge operators. -
+Network operations centres. - Service assurance and performance
+engineering teams.
+
+Core principles: - Vendor-neutral data model and standards-aware
+integrations. - Evidence-backed recommendations. - Human approval for
+consequential network changes. - Secure-by-design engineering. -
+Explainable analytics. - Reproducible tests and lab demonstrations. - No
+unsupported claims of autonomous network control.
+
+======================================================================
+3. PROPOSED TECHNICAL DIFFERENTIATION
+======================================================================
+
+Central research concept: Cross-Layer Causal Communication Intelligence
+(CCCI).
+
+Potential innovation hypotheses (not proven novel or patentable):
+
+INV-01: Cross-Layer Communication Fingerprinting Create a normalized
+fingerprint for a communication flow or service session from authorized
+metadata, protocol observations and telemetry.
+
+INV-02: Propagation-Aware Root Cause Analysis Model dependencies between
+network functions, transport paths, protocols and applications to
+estimate how faults may propagate.
+
+INV-03: Predictive Communication Degradation Use time-series trends and
+event history to identify likely degradation before a service threshold
+is crossed.
+
+INV-04: Risk-Aware Network Recovery Rank candidate actions by expected
+benefit, operational risk, blast radius, reversibility and confidence.
+
+INV-05: Cross-Vendor Protocol Correlation Normalize events from
+different vendors and correlate them using identifiers, timestamps,
+topology and protocol semantics.
+
+INV-06: Autonomous Quality Verification Measure indicators before and
+after an approved action to assess improvement and unintended effects.
+
+IP AND PATENT CAUTION: These are research hypotheses, not statements of
+novelty or patentability. Prior-art searches and review by a qualified
+patent professional are required. In India, software-related
+patentability requires careful assessment under the Patents Act,
+including Section 3(k). An algorithm or software idea alone is not
+automatically patentable.
+
+Before public disclosure: - Review employment agreement and employer IP
+policy. - Keep independent development records and dated design notes. -
+Do not use employer code, confidential information, customer data or
+equipment without authorization. - Review open-source licences and
+third-party terms. - Seek legal and patent advice before filing or
+making ownership claims. - Conduct prior-art and freedom-to-operate
+research.
+
+======================================================================
+4. PRODUCT ENGINES
+======================================================================
+
+These are logical capabilities, not a requirement to create twelve
+microservices immediately.
+
+E01 - Network Data Gateway Collects authorized telemetry, logs, metrics,
+events, packet metadata and supported vendor/API data; validates,
+buffers and normalizes it.
+
+E02 - Protocol Intelligence Analyzes supported protocol metadata and
+packet captures; identifies errors, retransmissions, timeouts and DNS
+issues.
+
+E03 - Telecom Network Intelligence Processes RAN, core, mobility,
+session, network-function and service KPIs.
+
+E04 - Cross-Layer Correlation Correlates events across protocol,
+transport, cloud, RAN, core and application domains.
+
+E05 - Causal Intelligence Builds dependency graphs and ranks probable
+causes using evidence, confidence and known relationships.
+
+E06 - Communication Quality Calculates voice and data service-quality
+indicators where measurements are available.
+
+E07 - Predictive Intelligence Forecasts threshold breaches and
+degradation risk from time-series and event history.
+
+E08 - Network Digital Twin Models selected network topology and
+dependencies for controlled what-if analysis.
+
+E09 - Autonomous Optimization Proposes and, only when authorized,
+executes bounded actions with approval, policy checks, rollback and
+verification.
+
+E10 - Security Intelligence Detects selected anomalies in network and
+service behaviour.
+
+E11 - SLA Intelligence Maps technical measurements to service-level
+objectives and produces evidence-based reports.
+
+E12 - AI Telecom Assistant Answers engineer questions using platform
+evidence and supported knowledge; it must not invent telemetry.
+
+Release sequence: - Release 1.0: E01-E06 with a narrow demonstrable use
+case. - Release 1.5: E07, E11 and E12. - Release 2.0: E08-E10 after
+safety, governance and lab validation.
+
+======================================================================
+5. NETWORK AND PROTOCOL COVERAGE
+======================================================================
+
+OSI and TCP/IP are useful reference models, but telecom protocols do not
+map perfectly one-to-one to OSI layers. Use a practical engineering
+taxonomy and document each mapping.
+
+LAYER 1 - PHYSICAL Examples: radio signal measurements, OFDM/MIMO
+indicators, signal strength and quality, interference alarms, Ethernet
+physical-link status. Potential analysis: signal degradation, link
+errors, radio quality trends.
+
+LAYER 2 - DATA LINK Examples: Ethernet, MAC, RLC, PDCP, VLAN and
+link-layer telemetry. Potential analysis: frame errors, retransmission
+behaviour, queueing, congestion and link performance.
+
+LAYER 3 - NETWORK Examples: IPv4, IPv6, ICMP, routing telemetry, GTP-U
+and NGAP context. Potential analysis: packet loss, routing changes,
+tunnel availability, path changes, MTU and fragmentation symptoms.
+
+LAYER 4 - TRANSPORT Examples: TCP, UDP, SCTP and QUIC. Potential
+analysis: TCP retransmissions, RTT, latency, congestion, connection
+resets, UDP loss/jitter and SCTP association health.
+
+LAYER 5 - SESSION Examples: SIP session signalling, session
+establishment and teardown. Potential analysis: registration/session
+failures, setup delay and drops.
+
+LAYER 6 - PRESENTATION Examples: TLS, encoding and serialization.
+Potential analysis: observable TLS handshake failures/latency,
+certificate issues and encoding errors.
+
+LAYER 7 - APPLICATION Examples: DNS, HTTP/HTTPS, HTTP/2, HTTP/3, RTP,
+RTCP, SRTP, WebSocket and application-specific service APIs. Potential
+analysis: DNS resolution time, HTTP errors, application latency, RTP
+packet loss, jitter and delay where authorized measurements exist.
+
+PROTOCOL ROLLOUT
+
+Phase A - IP and web foundations: TCP, UDP, IPv4, IPv6, ICMP, DNS, HTTP,
+HTTPS, TLS and packet-flow metadata.
+
+Phase B - Real-time and modern web: QUIC, HTTP/2, HTTP/3, SIP, RTP,
+RTCP, SRTP and WebSocket.
+
+Phase C - Telecom protocols: GTP-U, GTP-C, PFCP, NGAP, NAS, SCTP,
+Diameter, RRC, F1AP, E1AP, XnAP and S1AP.
+
+ENCRYPTION LIMITATION: Encryption restricts what can be inferred from
+packet payloads. Deeper analysis requires lawful and authorized
+telemetry, endpoint instrumentation, operator interfaces or approved
+decryption arrangements. The platform must not bypass encryption or
+collect data without authorization.
+
+======================================================================
+6. FUTURE TELECOM CAPABILITIES
+======================================================================
+
+Long-term research directions: - 5G Advanced service assurance. - 5G
+standalone and non-standalone analytics. - VoNR quality assurance. -
+Mobility and handover intelligence. - Network slicing assurance. - RAN
+and core energy efficiency. - O-RAN and Non-RT RIC integrations. - rApp
+and SMO telemetry integrations. - AI-native network operations. -
+Network digital twins. - Explainable and bounded autonomous
+operations. - Private 5G and enterprise networks. - Non-terrestrial
+networks (NTN). - Satellite and direct-to-device service assurance. -
+Wi-Fi and fixed/mobile convergence. - Integrated sensing and
+communication research. - Semantic communication research. - Future 6G
+research topics.
+
+These are future research directions, not first-release commitments.
+Each requires standards review, data access, a test environment and
+measurable acceptance criteria.
+
+Potential commercial modules: - NEXUS-VOICE: voice and real-time media
+quality. - NEXUS-PROTOCOL: protocol and flow intelligence. -
+NEXUS-MOBILITY: mobility and handover assurance. - NEXUS-SECURE: network
+behaviour and security intelligence. - NEXUS-TWIN: network digital twin
+and simulation. - NEXUS-AUTO: governed optimization and recovery.
+
+======================================================================
+7. REFERENCE TECHNICAL STACK
+======================================================================
+
+FRONTEND - Angular. - TypeScript. - Angular Material. - Apache ECharts
+for dashboards and time-series visualization.
+
+BACKEND - Go for high-performance APIs, ingestion and operational
+services. - Python with FastAPI for analytics, model-serving and
+research-backed intelligence services.
+
+API AND EVENT CONTRACTS - OpenAPI 3.x for REST APIs. - AsyncAPI where
+appropriate for event-driven interfaces. - Versioned JSON schemas or
+equivalent event contracts.
+
+DATA - PostgreSQL for relational and transactional data. - TimescaleDB
+where time-series workloads justify it. - Redis for caching, short-lived
+coordination and rate limiting. - Apache Kafka for durable event
+streaming when scale and decoupling justify its operational cost.
+
+IDENTITY AND ACCESS - Keycloak or an equivalent identity provider. -
+Role-based access control. - Multi-factor authentication where
+appropriate.
+
+INFRASTRUCTURE - Docker. - Kubernetes. - Helm. - Argo CD for GitOps
+deployment. - Terraform for supported infrastructure provisioning.
+
+OBSERVABILITY - OpenTelemetry. - Prometheus. - Grafana. - A selected
+centralized logging platform.
+
+TELECOM LAB AND ANALYSIS - Open5GS. - srsRAN. - Wireshark and TShark. -
+Scapy. - Containerlab. - GNS3. - Mininet.
+
+ENGINEERING AND SECURITY - GitLab and GitLab CI/CD. - SonarQube. -
+Codecov. - Trivy. - Gitleaks. - Checkov. - Renovate. - Karate. -
+Playwright. - k6. - Testcontainers. - LitmusChaos when the platform is
+mature enough for chaos testing.
+
+Technology selection rules: - Confirm supported versions at project
+initialization. - Pin dependencies and CI images to reviewed versions or
+immutable digests. - Review maintenance status, security history and
+licence terms. - Do not add infrastructure components without a clear
+requirement. - Open-source availability does not automatically mean
+unrestricted commercial use.
+
+======================================================================
+8. ENTERPRISE REPOSITORY STRUCTURE
+======================================================================
+
+Repository: nexus-net-platform
+
+nexus-net-platform/ .gitlab/ ci/ issue_templates/
+merge_request_templates/ .devcontainer/ docs/ architecture/
+architecture-decisions/ engineering/ product/ api/ protocols/
+deployment/ operations/ frontend/ nexus-net-control-center/
+src/app/core/ src/app/shared/ src/app/features/ src/app/layouts/
+src/app/guards/ src/assets/ src/environments/ tests/ Dockerfile backend/
+go-services/ network-data-gateway/ protocol-intelligence/
+telecom-intelligence/ correlation-engine/ incident-management/
+notification-service/ python-services/ causal-intelligence/
+prediction-engine/ quality-analytics/ ai-assistant/ model-serving/
+platform/ api-gateway/ identity-access-management/
+configuration-management/ event-management/ audit-management/ shared/
+api-contracts/ event-schemas/ protocol-models/ error-codes/
+test-utilities/ integrations/ open5gs/ srsran/ oran/ prometheus/
+kubernetes/ camara/ testing/ karate/ performance/ security/ contract/
+end-to-end/ test-data/ infrastructure/ docker/ kubernetes/base/
+kubernetes/overlays/development/ kubernetes/overlays/staging/
+kubernetes/overlays/production/ helm/ terraform/ monitoring/ security/
+policies/ threat-models/ compliance/ research/ invention-disclosures/
+prior-art/ experiments/ technical-research/ scripts/ development/
+testing/ database/ release/ .editorconfig .gitignore .dockerignore
+.gitlab-ci.yml CODEOWNERS CONTRIBUTING.md SECURITY.md LICENSE Makefile
+README.md CHANGELOG.md
+
+Architecture note: This is a logical repository layout. Do not create
+every service immediately. Start with a small number of deployable
+components and split services only when ownership, scaling, reliability
+or security boundaries justify it.
+
+======================================================================
+9. SERVICE ARCHITECTURE AND CODE ORGANIZATION
+======================================================================
+
+Use Clean Architecture or Hexagonal Architecture.
+
+GO SERVICE TEMPLATE
+
+protocol-intelligence/ cmd/protocol-intelligence/main.go internal/
+domain/ entities/ valueobjects/ services/ repositories/ errors/
+application/ commands/ queries/ usecases/ dto/ infrastructure/
+persistence/ messaging/ packetcapture/ external/ configuration/
+interfaces/ http/handlers/ http/middleware/ http/routes/ events/
+bootstrap/ api/openapi.yaml migrations/ configs/ deployments/Dockerfile
+test/integration/ test/fixtures/ go.mod go.sum Makefile .golangci.yml
+README.md
+
+Go engineering rules: - Domain logic must not depend on HTTP frameworks,
+databases or Kafka. - Validate inputs at service boundaries. - Use
+context cancellation and deadlines. - Provide structured logs and
+metrics. - Provide readiness and liveness endpoints. - Implement
+graceful shutdown. - Use bounded retries with backoff. - Make operations
+idempotent where possible. - Document API and event contracts. - Test
+error paths and concurrency-sensitive code.
+
+PYTHON SERVICE TEMPLATE
+
+causal-intelligence/ src/nexus_causal/ domain/ application/
+infrastructure/ interfaces/ algorithms/ models/ pipelines/ bootstrap/
+tests/unit/ tests/integration/ tests/fixtures/ notebooks/research/
+configs/ pyproject.toml Dockerfile pytest.ini README.md
+
+Python engineering rules: - Use type hints and validated request
+models. - Use Ruff for linting and formatting. - Use Mypy or an
+equivalent type-checking policy. - Use Pytest and Coverage.py. - Use
+Bandit and dependency auditing. - Keep production algorithms out of
+notebooks. - Version models, datasets and evaluation results. - Record
+model limitations and confidence.
+
+======================================================================
+10. DATA AND EVENT ARCHITECTURE
+======================================================================
+
+Core data categories: - Network topology. - Network-function
+inventory. - Protocol observations. - Flow and session metadata. - RAN
+and core KPIs. - Application performance indicators. - Logs and
+alarms. - Incidents and investigation evidence. - Recommendations and
+operator decisions. - Before/after quality measurements. - Audit events.
+
+Common event envelope should consider: - event_id - event_type -
+schema_version - event_timestamp - ingestion_timestamp - source_system -
+vendor - tenant_id - network_domain - site_id or cell_id, where
+authorized - network_function_id - severity - correlation identifiers -
+payload - data classification
+
+Data governance: - Define retention periods. - Minimize personal and
+subscriber-identifying data. - Use pseudonymous identifiers where
+possible. - Apply tenant isolation. - Encrypt data in transit and at
+rest. - Restrict access by role and purpose. - Record access to
+sensitive data. - Define deletion and export processes. - Validate
+timestamps and clock-skew assumptions. - Track schema versions and
+compatibility.
+
+Correlation logic must handle missing, delayed and duplicated events. Do
+not assume all sources provide the same identifiers or timestamp
+quality.
+
+======================================================================
+11. API DESIGN STANDARDS
+======================================================================
+
+-   Use RESTful resource design where suitable.
+-   Use OpenAPI contract-first development.
+-   Version public APIs.
+-   Use consistent error formats.
+-   Validate all input.
+-   Set request size and timeout limits.
+-   Implement authentication and authorization.
+-   Apply rate limits and quotas.
+-   Support pagination for collection endpoints.
+-   Use idempotency keys for relevant write operations.
+-   Define backward-compatibility rules.
+-   Publish examples and API test cases.
+
+Illustrative API groups: - /api/v1/health - /api/v1/protocol/flows -
+/api/v1/protocol/analyze - /api/v1/telecom/kpis -
+/api/v1/telecom/topology - /api/v1/incidents - /api/v1/correlation -
+/api/v1/quality - /api/v1/recommendations - /api/v1/audit
+
+Illustrative protocol analysis request:
+
+{ “protocol”: “TCP”, “analysisType”: “RETRANSMISSION”, “source”:
+“10.10.1.10”, “destination”: “10.10.1.20”, “timeRange”: { “from”:
+“2026-11-21T10:00:00Z”, “to”: “2026-11-21T10:05:00Z” } }
+
+This is an example only. Final schemas must be designed, reviewed and
+published in the repository.
+
+======================================================================
+12. FRONTEND CONTROL CENTER
+======================================================================
+
+Angular application areas: - Executive overview. - Network topology. -
+Protocol explorer. - Telecom KPI explorer. - Cross-layer correlation. -
+Incident management. - Root-cause investigation. - Voice and data
+quality. - Predictive alerts. - Recommendation approvals. - Audit and
+compliance. - Administration and access control.
+
+UX principles: - Show evidence behind every important finding. -
+Distinguish observed facts from inferred causes. - Display confidence
+and uncertainty. - Show data freshness and source. - Provide filters by
+time, vendor, site, cell and network domain. - Support drill-down from
+service symptom to underlying evidence. - Make approval and rollback
+state visible. - Ensure accessible, responsive layouts.
+
+Each view should support a real engineering task or operational
+decision, not merely display attractive charts.
+
+======================================================================
+13. DEVSECOPS AND CI/CD
+======================================================================
+
+Suggested pipeline stages:
+
+1.  Validate source and repository policy.
+2.  Format and lint Go, Python and Angular.
+3.  Run unit tests.
+4.  Generate coverage reports.
+5.  Run SonarQube analysis and quality gate.
+6.  Run Gitleaks secret scanning.
+7.  Run Trivy filesystem and dependency scans.
+8.  Run Checkov infrastructure-as-code checks.
+9.  Build application artifacts.
+10. Build container images.
+11. Scan container images with Trivy.
+12. Generate software bill of materials (SBOM).
+13. Run API and integration tests with Karate.
+14. Run contract tests.
+15. Run performance tests with k6.
+16. Publish approved immutable artifacts.
+17. Deploy to staging.
+18. Run smoke and end-to-end tests.
+19. Require approval for production.
+20. Deploy production artifact.
+21. Verify health and service indicators.
+22. Monitor and roll back when defined safety criteria are violated.
+
+Tool responsibilities: - GitLab CI/CD: pipeline orchestration. -
+SonarQube: static analysis and code quality. - Codecov: coverage
+reporting and trends. - Trivy: vulnerability and configuration
+scanning. - Gitleaks: secret detection. - Checkov:
+infrastructure-as-code checks. - Karate: API and integration testing. -
+Playwright: browser end-to-end testing. - k6: load and performance
+testing. - Renovate: dependency update proposals. - SBOM tooling:
+software component inventory. - Image signing: provenance and integrity
+controls.
+
+Pipeline controls: - Pin tool versions and container images; avoid
+unreviewed latest tags. - Protect main and release branches. - Require
+merge-request review. - Keep production secrets out of source control. -
+Use protected CI variables or a secrets manager. - Build an image once
+and promote the same digest through environments. - Do not rebuild a
+different image for production after staging tests. - Preserve test
+reports, scan results and deployment audit records. - Define rollback
+criteria before production rollout.
+
+Illustrative GitLab pipeline:
+
+stages: - validate - test - coverage - quality - security - build -
+integration - performance - publish - deploy - verify
+
+include: - local: ‘.gitlab/ci/go.yml’ - local: ‘.gitlab/ci/python.yml’ -
+local: ‘.gitlab/ci/angular.yml’ - local: ‘.gitlab/ci/coverage.yml’ -
+local: ‘.gitlab/ci/sonar.yml’ - local: ‘.gitlab/ci/security.yml’ -
+local: ‘.gitlab/ci/karate.yml’ - local: ‘.gitlab/ci/docker.yml’ - local:
+‘.gitlab/ci/deployment.yml’
+
+This is an outline, not a complete runnable pipeline. Actual jobs,
+runners, image versions, secrets and environment rules must be
+implemented and validated in the target GitLab environment.
+
+======================================================================
+14. TESTING STRATEGY
+======================================================================
+
+UNIT TESTS - Go testing package. - Pytest. - Angular unit and component
+tests.
+
+INTEGRATION TESTS - PostgreSQL, Redis and Kafka where used. -
+Testcontainers for reproducible dependencies.
+
+API TESTS - Karate. - OpenAPI schema validation. - Authentication and
+authorization tests. - Negative and boundary tests.
+
+CONTRACT TESTS - Producer/consumer event compatibility. - API backward
+compatibility. - Schema version compatibility.
+
+END-TO-END TESTS - Playwright. - Critical engineer workflows. - Incident
+investigation and approval journeys.
+
+PERFORMANCE TESTS - k6. - Throughput. - Latency percentiles. -
+Concurrent users. - Event ingestion rate. - Backpressure and recovery.
+
+SECURITY TESTS - Trivy, Gitleaks, Checkov and dependency auditing. -
+Authentication and authorization tests. - Threat-model-driven tests.
+
+PROTOCOL TESTS - TShark and Scapy. - Controlled PCAP fixtures. - Valid,
+malformed and edge-case protocol scenarios.
+
+TELECOM LAB TESTS - Open5GS and srsRAN. - Controlled RAN/core
+scenarios. - Synthetic and authorized telemetry.
+
+CHAOS AND RESILIENCE TESTS - Pod restarts. - Dependency
+unavailability. - Kafka lag. - Database connection exhaustion. - Network
+latency and packet loss. - Resource saturation. Run only in isolated,
+approved test environments.
+
+Initial proposed internal quality targets (not universal standards): -
+Go unit-test coverage: 80% or higher. - Python unit-test coverage: 80%
+or higher. - Angular coverage: 80% or higher. - New critical code
+target: 85% or higher. - No unresolved critical security vulnerabilities
+at release. - No exposed secrets. - All critical API regression tests
+pass.
+
+Coverage percentage is not proof of correctness. Tests must cover
+meaningful behaviour, boundary conditions, failure modes and security.
+
+Karate test layout:
+
+testing/karate/ features/ authentication/ protocol-intelligence/
+telecom-intelligence/ incident-management/ correlation/ quality/ common/
+environments/ dev.json staging.json karate-config.js pom.xml
+
+Illustrative Karate feature:
+
+Feature: Protocol Intelligence API
+
+Background: * url baseUrl * header Content-Type = ‘application/json’
+
+Scenario: Analyse a TCP retransmission condition Given path
+‘/api/v1/protocol/analyze’ And request ““” { “protocol”: “TCP”,
+“analysisType”: “RETRANSMISSION” } ““” When method POST Then status 200
+And match response.status == ‘SUCCESS’ And match response.protocol ==
+‘TCP’
+
+The real API contract and expected response must be finalized before
+implementing the test.
+
+PERMANENT REGRESSION SCENARIOS TN-001: Increased TCP retransmissions ->
+detect transport degradation. TN-002: DNS lookup failure -> identify
+DNS-related service failure. TN-003: SIP registration failure ->
+identify signalling issue. TN-004: RTP packet loss -> detect potential
+voice-quality degradation. TN-005: UPF overload -> correlate
+core-network stress with service impact. TN-006: Kafka consumer lag ->
+detect delayed event processing. TN-007: Kubernetes pod crash ->
+correlate platform failure. TN-008: Database connection exhaustion ->
+identify storage dependency. TN-009: High network latency -> correlate
+end-to-end degradation. TN-010: Handover failure -> investigate mobility
+performance.
+
+Every regression test should record reproducible input, environment and
+software version, expected and actual result, evidence, execution
+duration, pass/fail status and defect reference.
+
+======================================================================
+15. SECURITY AND OPERATIONAL SAFETY
+======================================================================
+
+Baseline controls: - Least-privilege access. - Role-based access
+control. - Strong authentication. - TLS for service communication. -
+Encryption at rest. - Secrets management. - Tenant isolation. - Audit
+trails. - API rate limiting. - Input validation. - Network
+segmentation. - Container and dependency security. - Secure software
+development lifecycle. - Backup and recovery testing.
+
+Telecom-specific security analytics may include signalling anomalies,
+unusual GTP behaviour, abnormal session creation, DDoS indicators,
+control-plane overload, network-function availability changes and
+suspicious traffic patterns.
+
+Safety for network actions: - Start with passive monitoring. -
+Recommendations must include evidence and confidence. - Require explicit
+authorization for consequential actions. - Use policy checks and
+maintenance windows. - Limit blast radius. - Support dry-run and
+simulation. - Provide rollback plans. - Record who approved and executed
+an action. - Verify results after execution. - Stop automation when
+telemetry is incomplete or contradictory.
+
+NEXUS-NET must not make unauthorized changes to live telecom networks.
+
+======================================================================
+16. PRODUCT ROADMAP
+======================================================================
+
+This is an indicative twelve-month roadmap. A solo developer, limited
+lab access or complex vendor integrations may require more time.
+
+WEEKS 1-3 - Product requirements and customer problem validation. -
+Standards and prior-art research. - System architecture and initial
+threat model. - Define a narrow first use case.
+
+MONTH 1 - Repository foundation. - Angular application shell. - Go and
+Python service templates. - PostgreSQL and Redis development setup. -
+Docker Compose. - GitLab CI/CD. - SonarQube, Trivy, Codecov and
+Gitleaks. - Unit-test and Karate foundations. - OpenAPI standards and
+developer documentation.
+
+MONTH 2 - Authorized PCAP ingestion. - Packet metadata extraction. -
+TCP, UDP, IP, DNS, TLS and HTTP analysis. - Protocol APIs and Angular
+protocol explorer. - Reproducible protocol test fixtures.
+
+MONTH 3 - Open5GS lab integration. - Selected srsRAN integration where
+feasible. - Telecom event ingestion. - RAN/core/UPF telemetry model. -
+Initial topology and incident model.
+
+MONTH 4 - Cross-layer correlation. - Time-window correlation. - Event
+deduplication. - Correlation evidence view.
+
+MONTH 5 - Root-cause hypotheses. - Dependency graph. - Evidence
+ranking. - Confidence and uncertainty model.
+
+MONTH 6 - Voice/data quality indicators. - Service-quality dashboards. -
+Controlled regression scenarios.
+
+MONTH 7 - Predictive analytics prototype. - Historical trend analysis. -
+Model evaluation and drift monitoring.
+
+MONTH 8 - Digital-twin foundations. - Topology and dependency
+simulation. - What-if analysis for a limited use case.
+
+MONTH 9 - Controlled optimization recommendations. - Approval
+workflow. - Dry-run and rollback design.
+
+MONTH 10 - Security intelligence. - Threat-model validation. - Security
+regression suite.
+
+MONTH 11 - Additional vendor-neutral integrations. - Multi-tenant and
+deployment hardening. - Performance and resilience testing.
+
+MONTH 12 - Full lab demonstration. - Pilot readiness assessment. -
+Documentation and operational runbooks. - Customer feedback and roadmap
+revision.
+
+======================================================================
+17. FIRST 90-DAY EXECUTION PLAN
+======================================================================
+
+DAYS 1-30: ENGINEERING FOUNDATION
+
+Deliverables: - Product Vision and Product Requirements documents. -
+Architecture document and initial ADRs. - Repository structure. -
+Angular application shell. - One Go service template. - One Python
+service template. - PostgreSQL and Redis local environment. - Docker
+Compose. - GitLab CI pipeline. - SonarQube and Trivy integration. -
+Codecov coverage reporting. - Gitleaks secret scanning. - Unit-test
+structure and Karate runner. - OpenAPI conventions and developer setup
+guide.
+
+Acceptance: - A developer can clone and run the project. - Services
+start locally and health endpoints work. - CI executes successfully. -
+Test failures are correctly reported. - No secrets are committed.
+
+DAYS 31-60: PROTOCOL INTELLIGENCE MVP
+
+Deliverables: - Authorized PCAP ingestion. - Packet metadata
+extraction. - TCP/UDP/IP analysis. - DNS analysis. - TLS metadata
+analysis where observable. - HTTP metadata analysis where observable. -
+Protocol APIs and Angular protocol explorer. - Test PCAP fixtures. -
+Karate API regression tests. - Initial performance baseline.
+
+Acceptance: - The same input produces reproducible analysis. - Results
+include source and time range. - Invalid input is rejected safely. -
+Tests cover success and failure cases. - No unsupported claim is made
+about encrypted payload visibility.
+
+DAYS 61-90: FIRST TELECOM CORRELATION DEMO
+
+Deliverables: - Open5GS lab integration. - Selected telecom KPI
+ingestion. - Basic network topology. - Incident model. - Initial
+cross-layer correlation. - Evidence-backed probable cause. - Angular
+incident investigation view. - Regression scenario suite and demo
+documentation.
+
+Acceptance: - A simulated slow-data incident can be reproduced. -
+Protocol and telecom evidence is ingested. - A probable cause is
+identified with supporting observations. - The UI distinguishes facts
+from inference. - The demo runs without access to a live operator
+network.
+
+======================================================================
+18. DEMONSTRATION SCENARIO
+======================================================================
+
+Use case: simulated 5G subscriber experiences slow internet.
+
+Demonstration flow: 1. Generate a controlled test scenario in an
+isolated lab. 2. Collect authorized protocol and telecom telemetry. 3.
+Detect increased TCP retransmissions or another defined symptom. 4.
+Correlate the symptom with transport, UPF or application events where
+the lab provides relevant evidence. 5. Identify and rank probable
+causes. 6. Show supporting evidence and confidence. 7. Present a
+possible corrective action. 8. Simulate the action or request operator
+approval. 9. Apply only an authorized lab action. 10. Measure service
+quality before and after. 11. Report whether the expected improvement
+occurred.
+
+Do not imply every root cause can be inferred from packet metadata
+alone. The platform should state when evidence is insufficient.
+
+======================================================================
+19. COMMERCIAL MODEL
+======================================================================
+
+Potential customer segments: - Mobile network operators. - Fixed
+broadband providers. - Private 5G operators. - Telecom equipment
+vendors. - Data-centre and edge operators. - Satellite and NTN service
+providers.
+
+Potential revenue models: - Annual enterprise licence. - On-premises
+deployment licence. - Private-cloud subscription. - Per-node or
+per-network-function pricing. - API usage pricing. - Optional
+integration and support services. - Premium analytics modules.
+
+Potential sales strategy: - Build a reproducible lab demonstration. -
+Select one measurable operational pain point. - Validate the use case
+with network engineers. - Quantify time-to-diagnosis or service-quality
+improvement. - Run a controlled pilot. - Document deployment, security
+and operational requirements. - Expand only after evidence of customer
+value.
+
+Do not claim customer adoption, vendor partnership or production
+readiness until it has actually been achieved.
+
+======================================================================
+20. ENGINEERING GOVERNANCE DOCUMENTS
+======================================================================
+
+Maintain these documents in docs/:
+
+PRODUCT_VISION.md PRODUCT_REQUIREMENTS.md SYSTEM_ARCHITECTURE.md
+ENGINEERING_STANDARDS.md API_STANDARDS.md TESTING_STRATEGY.md
+DEVSECOPS_STRATEGY.md SECURITY_ARCHITECTURE.md DATABASE_DESIGN.md
+EVENT_SCHEMA.md DEPLOYMENT_GUIDE.md DEVELOPMENT_ROADMAP.md
+OPERATIONS_RUNBOOK.md DISASTER_RECOVERY.md
+
+Maintain Architecture Decision Records (ADRs) for: - Why Angular. - Why
+Go and Python. - Why a modular monorepo. - Why PostgreSQL and any
+time-series extension. - Whether Kafka is required. - Service
+boundaries. - Authentication and authorization. - Data retention and
+privacy. - Deployment model.
+
+Maintain invention research records separately: - Invention disclosure
+notes. - Prior-art search results. - Experiment records. - Dated
+architecture and design revisions. - Legal and IP review outcomes.
+
+Every feature should have requirements and acceptance criteria, design
+review, API/event contract where relevant, implementation, unit and
+integration tests, security review appropriate to risk, documentation,
+CI/CD validation and operational impact assessment.
+
+======================================================================
+21. GIT AND RELEASE MANAGEMENT
+======================================================================
+
+Suggested branches: - main: protected and releasable. - feature/:
+short-lived feature work. - bugfix/: defect fixes. - hotfix/: urgent
+production fixes. - release/: optional stabilization branches.
+
+For a solo developer, short-lived feature branches and a protected main
+branch may be sufficient. Do not maintain unused branches merely to
+imitate a large organization.
+
+Conventional commit examples: feat(protocol): add TCP retransmission
+analysis fix(correlation): resolve duplicate incident events test(api):
+add Karate protocol tests refactor(core): separate domain and
+infrastructure security(deps): update vulnerable dependencies
+docs(architecture): add service boundary decision
+
+Semantic versioning examples: v0.1.0 - engineering foundation. v0.5.0 -
+protocol intelligence MVP. v0.8.0 - initial telecom integration.
+v1.0.0 - validated pilot release. v1.1.0 - predictive intelligence
+module. v2.0.0 - digital-twin capabilities, if validated.
+
+A release should include version and change log, build/test results,
+security scan results, SBOM, deployment instructions, known limitations
+and rollback instructions.
+
+======================================================================
+22. KEY RISKS AND MITIGATIONS
+======================================================================
+
+Risk: Scope is too broad. Mitigation: Start with one end-to-end use case
+and a small protocol set.
+
+Risk: Data from vendors is inconsistent. Mitigation: Define canonical
+schemas, adapters, provenance and quality checks.
+
+Risk: Insufficient telemetry prevents reliable RCA. Mitigation: Show
+missing evidence and confidence; never invent a cause.
+
+Risk: Encrypted traffic limits visibility. Mitigation: Use authorized
+metadata, endpoint telemetry and supported operator integrations.
+
+Risk: False-positive recommendations. Mitigation: Human approval,
+confidence thresholds, simulation and rollback.
+
+Risk: High infrastructure complexity. Mitigation: Start modular;
+introduce Kafka, Kubernetes and additional microservices only when
+requirements justify them.
+
+Risk: Security and privacy exposure. Mitigation: Minimize data, isolate
+tenants, encrypt, audit and test controls.
+
+Risk: Patent or ownership assumptions are incorrect. Mitigation: Conduct
+prior-art and legal review; check employment and third-party IP
+obligations before disclosure or filing.
+
+Risk: Open-source licence incompatibility. Mitigation: Maintain a
+software bill of materials and licence review.
+
+======================================================================
+23. DEFINITION OF A SUCCESSFUL FIRST RELEASE
+======================================================================
+
+A credible first release should demonstrate: - A documented and
+reproducible use case. - A working Angular control centre. - A
+functioning backend API. - Authorized protocol data ingestion. - A
+limited, validated protocol analysis set. - A basic telecom telemetry
+integration or lab source. - Cross-layer correlation for the chosen use
+case. - Evidence-backed incident findings. - Clear distinction between
+observation and inference. - Authentication and role-based access. -
+Audit records for important actions. - Unit, integration, API and
+end-to-end tests. - CI/CD with quality and security gates. -
+Reproducible container builds. - Deployment and rollback
+documentation. - Known limitations and test evidence.
+
+A successful first release is not measured by the number of protocols,
+microservices or dashboards. It is measured by whether the platform
+solves a real, repeatable problem accurately and safely.
+
+======================================================================
+24. RECOMMENDED IMMEDIATE NEXT STEPS
+======================================================================
+
+STEP 1 Create the repository and initialize the governance documents.
+
+STEP 2 Choose one MVP use case, such as diagnosing a simulated slow-data
+experience using TCP retransmission, DNS timing and selected 5G lab
+KPIs.
+
+STEP 3 Define the event schema, API contract and acceptance criteria
+before building multiple services.
+
+STEP 4 Create the Angular shell, one Go API service and one Python
+analytics service. Keep the first deployment simple.
+
+STEP 5 Set up GitLab CI/CD, unit tests, SonarQube, Trivy, Codecov and
+Gitleaks.
+
+STEP 6 Build protocol ingestion and analysis using controlled PCAP
+fixtures.
+
+STEP 7 Connect an isolated telecom lab and ingest selected network
+telemetry.
+
+STEP 8 Implement correlation and evidence-backed incident investigation.
+
+STEP 9 Demonstrate the use case, measure accuracy and performance, and
+gather feedback from telecom engineers.
+
+STEP 10 Expand protocol and telecom coverage only after the first use
+case is reliable and repeatable.
+
+FINAL PRODUCT PRINCIPLE NEXUS-NET should not be another dashboard that
+merely collects metrics. Its defining objective is to connect
+communication evidence across layers, explain what may be happening,
+show why the conclusion is plausible, and help authorized engineers
+improve service quality safely.
+
+END OF DOCUMENT
+
